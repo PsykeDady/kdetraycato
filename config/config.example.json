@@ -1,0 +1,35 @@
+{
+  "username": "",
+
+  "cato_binary": "cato-sdp",
+  "service_name": "cato-client",
+  "extra_start_args": [],
+
+  "poll_interval": 10,
+  "command_timeout": 30,
+  "connect_timeout": 240,
+  "disconnect_timeout": 30,
+
+  "recovery_enabled": true,
+  "recovery_wait": 6,
+  "max_retries": 1,
+  "privilege_helper": "auto",
+
+  "icon_theme": "color",
+  "left_click_action": "status",
+  "notifications_enabled": true,
+  "notify_events": [
+    "connected",
+    "disconnected",
+    "connection_lost",
+    "session_expired",
+    "auth_required",
+    "service_restarted",
+    "error"
+  ],
+  "open_auth_url": false,
+
+  "log_level": "INFO",
+  "log_max_bytes": 1048576,
+  "log_backup_count": 3
+}

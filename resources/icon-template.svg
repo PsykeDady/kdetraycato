@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tray icon template for cato-kde-connector.
+  icons.py substitutes the __PLACEHOLDER__ tokens at runtime:
+    __BODY__            shield fill colour
+    __ACCENT__          state badge fill colour
+    __BADGE_OPACITY__   0 (colour theme) or 1 (mono theme)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <path d="M32 3 L57 11.5 V32.5 C57 46.5 46.2 57 32 61.5 C17.8 57 7 46.5 7 32.5 V11.5 Z"
+        fill="__BODY__"/>
+  <path d="M32 3 L57 11.5 V32.5 C57 46.5 46.2 57 32 61.5 C17.8 57 7 46.5 7 32.5 V11.5 Z"
+        fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="2"/>
+  <g fill="#ffffff">
+    <path d="M25 29 V24 a7 7 0 0 1 14 0 V29 h-5 v-5 a2 2 0 0 0 -4 0 v5 Z"/>
+    <rect x="21" y="28" width="22" height="18" rx="4"/>
+  </g>
+  <circle cx="32" cy="35" r="3.2" fill="__BODY__"/>
+  <rect x="30.6" y="35" width="2.8" height="7" rx="1.4" fill="__BODY__"/>
+  <g opacity="__BADGE_OPACITY__">
+    <circle cx="49" cy="49" r="14" fill="#ffffff"/>
+    <circle cx="49" cy="49" r="11" fill="__ACCENT__"/>
+  </g>
+</svg>

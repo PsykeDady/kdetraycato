@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Cato KDE Connector
+GenericName=Cato SDP VPN tray
+Comment=Control the Cato SDP VPN client from the KDE Plasma system tray
+Exec=__EXEC__
+Icon=__ICON__
+Terminal=false
+Categories=Network;Security;Qt;KDE;
+Keywords=VPN;Cato;SDP;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

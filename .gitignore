@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+
+# Local tooling state
+.claude/settings.local.json
+
+# Client transcripts and logs: they carry the user, the account, internal
+# addresses and SSO links with authentication tokens. Never commit them.
+*.log
+log.log.txt
+
+# Local configuration (holds the user name)
+config/config.json
+
+# Internal requirements document, not part of the published project
+Specifiche.md

@@ -1,0 +1,331 @@
+"""Backend: run the official ``cato-sdp`` commands safely.
+
+Guarantees required by the specification and enforced here:
+
+* every command has a timeout;
+* a timed-out command is killed together with its whole process group, so a
+  stuck client cannot leave orphans behind;
+* stdout/stderr are always captured and logged;
+* nothing in this module touches Qt or blocks a GUI thread - it is called from
+  the worker thread in :mod:`monitor`;
+* on timeout or on a dead daemon the service is restarted and the original
+  command is retried automatically.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import signal
+import subprocess
+import time
+from dataclasses import dataclass, field
+from typing import Callable
+
+from .config import Config
+from .logger import get_logger, log_command_result
+from .parser import ConnectionState, StatusSnapshot, default_parser, strip_ansi
+
+EventSink = Callable[[str, dict], None]
+
+
+@dataclass
+class CommandResult:
+    label: str
+    argv: list[str] = field(default_factory=list)
+    rc: int | None = None
+    stdout: str = ""
+    stderr: str = ""
+    duration: float = 0.0
+    timed_out: bool = False
+    attempts: int = 1
+    recovered: bool = False
+
+    @property
+    def ok(self) -> bool:
+        return self.rc == 0 and not self.timed_out
+
+    @property
+    def output(self) -> str:
+        return "\n".join(part for part in (self.stdout, self.stderr) if part.strip()).strip()
+
+
+class CatoClient:
+    """Thin, defensive wrapper around the ``cato-sdp`` CLI."""
+
+    #: Recovery is attempted when the command timed out or when the parsed
+    #: state says the daemon is not answering.
+    RECOVERABLE_STATES = (ConnectionState.DAEMON_DOWN,)
+
+    #: Floor for the service restart timeout, regardless of ``command_timeout``:
+    #: systemd's own stop timeout plus room for a password prompt.
+    SERVICE_RESTART_MIN_TIMEOUT = 150
+
+    def __init__(self, config: Config, on_event: EventSink | None = None) -> None:
+        self.config = config
+        self.log = get_logger()
+        self._on_event = on_event
+        self._parser = default_parser
+        self._resolved_helper: list[str] | None = None
+
+    # ------------------------------------------------------------------
+    # public API
+    # ------------------------------------------------------------------
+    def status(self) -> StatusSnapshot:
+        result = self._run_with_recovery(
+            ["status"], self.config.command_timeout, label="status"
+        )
+        return self._snapshot(result)
+
+    def connect(self, username: str) -> tuple[CommandResult, StatusSnapshot]:
+        args = ["start"]
+        if username:
+            args += ["--user", username]
+        args += list(self.config.extra_start_args)
+        result = self._run_with_recovery(args, self.config.connect_timeout, label="start")
+        return result, self._snapshot(result)
+
+    def disconnect(self) -> tuple[CommandResult, StatusSnapshot]:
+        result = self._run_with_recovery(
+            ["stop"], self.config.disconnect_timeout, label="stop"
+        )
+        return result, self._snapshot(result)
+
+    def version(self) -> str:
+        result = self._run(["version"], self.config.command_timeout, label="version")
+        return strip_ansi(result.output).strip()
+
+    def restart_service(self) -> CommandResult:
+        """``systemctl restart <service>`` through the configured privilege helper.
+
+        This is the one command that must not be cut short. When the daemon is
+        wedged it does not react to SIGTERM either, so systemd waits for its own
+        ``TimeoutStopSec`` (90 s by default) before resorting to SIGKILL - and on
+        top of that the user may be typing a password into the polkit dialog.
+        Killing our ``systemctl`` while it waits would leave the restart
+        half-done and report a failure that never happened.
+        """
+        helper = self._privilege_helper()
+        argv = helper + ["systemctl", "restart", self.config.service_name]
+        self._emit("service_restart_started", {"argv": argv})
+        timeout = max(self.config.command_timeout, self.SERVICE_RESTART_MIN_TIMEOUT)
+        result = self._exec(argv, timeout, label="restart-service")
+        if result.ok:
+            self._emit("service_restarted", {"service": self.config.service_name})
+        else:
+            self._emit(
+                "service_restart_failed",
+                {"service": self.config.service_name, "output": result.output, "rc": result.rc},
+            )
+        return result
+
+    def privilege_helper_description(self, resolve: bool = True) -> str:
+        """Human-readable helper description.
+
+        ``resolve=False`` is for GUI code: it reports the configured behaviour
+        without running probes such as ``sudo -n ...`` on the main thread.
+        """
+        if not resolve:
+            return self.configured_privilege_helper_description()
+        helper = self._privilege_helper()
+        return " ".join(helper) if helper else "(none - running as root or disabled)"
+
+    def configured_privilege_helper_description(self) -> str:
+        """Describe the configured helper without executing external commands."""
+        mode = self.config.privilege_helper
+        if os.geteuid() == 0:
+            return "(none - running as root)"
+        if mode == "none":
+            return "(none - disabled)"
+        if mode == "sudo":
+            return "sudo -n"
+        if mode == "pkexec":
+            return "pkexec"
+        return "auto (resolved when a service restart is needed)"
+
+    def invalidate_helper_cache(self) -> None:
+        """Call after the user changes ``privilege_helper`` in the settings."""
+        self._resolved_helper = None
+
+    # ------------------------------------------------------------------
+    # command execution
+    # ------------------------------------------------------------------
+    def _run(self, args: list[str], timeout: int, label: str) -> CommandResult:
+        return self._exec([self.config.cato_binary] + args, timeout, label=label)
+
+    def _exec(self, argv: list[str], timeout: int, label: str, attempt: int = 1) -> CommandResult:
+        started = time.monotonic()
+        result = CommandResult(label=label, argv=argv, attempts=attempt)
+
+        env = dict(os.environ)
+        env.setdefault("LC_ALL", "C")  # keep the client's output predictable
+
+        try:
+            proc = subprocess.Popen(
+                argv,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                stdin=subprocess.DEVNULL,
+                text=True,
+                errors="replace",
+                start_new_session=True,  # own process group -> killable as a whole
+                env=env,
+            )
+        except FileNotFoundError:
+            result.rc = 127
+            result.stderr = f"executable not found: {argv[0]}"
+            result.duration = time.monotonic() - started
+            log_command_result(self.log, result, attempt)
+            return result
+        except OSError as exc:
+            result.rc = 126
+            result.stderr = f"cannot execute {argv[0]}: {exc}"
+            result.duration = time.monotonic() - started
+            log_command_result(self.log, result, attempt)
+            return result
+
+        try:
+            result.stdout, result.stderr = proc.communicate(timeout=timeout)
+            result.rc = proc.returncode
+        except subprocess.TimeoutExpired:
+            result.timed_out = True
+            self._kill_process_group(proc)
+            try:
+                extra_out, extra_err = proc.communicate(timeout=5)
+                result.stdout += extra_out or ""
+                result.stderr += extra_err or ""
+            except subprocess.TimeoutExpired:  # pragma: no cover - kill -9 already sent
+                pass
+            result.rc = proc.returncode
+
+        result.duration = time.monotonic() - started
+        log_command_result(self.log, result, attempt)
+        return result
+
+    @staticmethod
+    def _kill_process_group(proc: subprocess.Popen) -> None:
+        """SIGTERM the group, then SIGKILL what is left."""
+        for sig, grace in ((signal.SIGTERM, 2.0), (signal.SIGKILL, 1.0)):
+            if proc.poll() is not None:
+                return
+            try:
+                os.killpg(os.getpgid(proc.pid), sig)
+            except (ProcessLookupError, PermissionError, OSError):
+                try:
+                    proc.kill()
+                except OSError:
+                    return
+            deadline = time.monotonic() + grace
+            while time.monotonic() < deadline and proc.poll() is None:
+                time.sleep(0.05)
+
+    # ------------------------------------------------------------------
+    # recovery
+    # ------------------------------------------------------------------
+    def _run_with_recovery(self, args: list[str], timeout: int, label: str) -> CommandResult:
+        attempt = 1
+        recovered = False
+        while True:
+            result = self._run(args, timeout, label=label)
+            result.attempts = attempt
+            result.recovered = recovered
+
+            if not self._needs_recovery(result):
+                return result
+
+            # max_retries == 0 means "never restart the service on my behalf".
+            if not self.config.recovery_enabled or self.config.max_retries == 0:
+                self.log.warning("cmd[%s] failed and auto-recovery is disabled", label)
+                return result
+
+            if attempt > self.config.max_retries:
+                self.log.error("cmd[%s] still failing after %d attempt(s)", label, attempt)
+                self._emit("recovery_exhausted", {"label": label, "output": result.output})
+                return result
+
+            reason = "timeout" if result.timed_out else "daemon not responding"
+            self.log.warning("cmd[%s] %s -> restarting %s", label, reason, self.config.service_name)
+            self._emit("recovery_started", {"label": label, "reason": reason})
+
+            restart = self.restart_service()
+            recovered = True
+            if not restart.ok:
+                result.recovered = True
+                self.log.error(
+                    "cmd[%s] service restart failed (rc=%s): %s",
+                    label, restart.rc, restart.output or "<no output>",
+                )
+                return result
+
+            if self.config.recovery_wait:
+                self.log.info("waiting %ss for the daemon to settle", self.config.recovery_wait)
+                time.sleep(self.config.recovery_wait)
+
+            attempt += 1
+            self.log.info("cmd[%s] retrying (attempt %d)", label, attempt)
+            self._emit("retry", {"label": label, "attempt": attempt})
+
+    def _needs_recovery(self, result: CommandResult) -> bool:
+        if result.timed_out:
+            return True
+        if result.ok:
+            return False
+        if result.rc in (126, 127):  # binary missing / not executable: retrying is pointless
+            return False
+        snap = self._parser.parse(result.output, rc=result.rc)
+        return snap.state in self.RECOVERABLE_STATES
+
+    # ------------------------------------------------------------------
+    def _snapshot(self, result: CommandResult) -> StatusSnapshot:
+        snap = self._parser.parse(result.output, rc=result.rc, timed_out=result.timed_out)
+        snap.recovered = result.recovered
+        if not snap.user and self.config.username:
+            snap.user = self.config.username
+        return snap
+
+    def _privilege_helper(self) -> list[str]:
+        """Resolve how to gain root, caching the decision."""
+        if self._resolved_helper is not None:
+            return self._resolved_helper
+
+        mode = self.config.privilege_helper
+        helper: list[str]
+
+        if os.geteuid() == 0 or mode == "none":
+            helper = []
+        elif mode == "sudo":
+            helper = ["sudo", "-n"]
+        elif mode == "pkexec":
+            helper = ["pkexec"]
+        else:  # auto: prefer passwordless sudo, fall back to the polkit dialog
+            helper = []
+            if shutil.which("sudo") and self._sudo_is_passwordless():
+                helper = ["sudo", "-n"]
+            elif shutil.which("pkexec"):
+                helper = ["pkexec"]
+            elif shutil.which("sudo"):
+                helper = ["sudo", "-n"]
+            self.log.info("privilege helper auto-detected: %s", " ".join(helper) or "(none)")
+
+        self._resolved_helper = helper
+        return helper
+
+    def _sudo_is_passwordless(self) -> bool:
+        try:
+            probe = subprocess.run(
+                ["sudo", "-n", "systemctl", "--version"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL,
+                timeout=5,
+            )
+            return probe.returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
+
+    def _emit(self, event: str, payload: dict) -> None:
+        if self._on_event:
+            try:
+                self._on_event(event, payload)
+            except Exception:  # never let a UI callback break the backend
+                self.log.exception("event sink failed for %s", event)

@@ -1,0 +1,11 @@
+# Optional: allow fully silent automatic recovery (no polkit password dialog).
+#
+# Install with (as root, replace YOURUSER):
+#   install -m 0440 -o root -g root cato-kde-connector.sudoers \
+#       /etc/sudoers.d/cato-kde-connector
+#   visudo -c        # always validate before logging out
+#
+# Without this file the application falls back to `pkexec`, which shows the
+# usual KDE authentication dialog every time the client has to be restarted.
+
+YOURUSER ALL=(root) NOPASSWD: /usr/bin/systemctl restart cato-client

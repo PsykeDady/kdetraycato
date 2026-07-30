@@ -1,0 +1,363 @@
+"""Application object: wires tray, worker, notifications and configuration."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from PySide6.QtCore import QObject, QTimer, QUrl, Qt
+from PySide6.QtGui import QDesktopServices, QGuiApplication
+from PySide6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon
+
+from . import icons
+from .config import APP_ID, APP_NAME, CONFIG_FILE, LOG_FILE, Config
+from .dialogs import SettingsDialog, StatusDialog, ask_username
+from .logger import get_logger, set_level
+from .monitor import Monitor
+from .notifications import URGENCY_CRITICAL, URGENCY_LOW, URGENCY_NORMAL, Notifier
+from .parser import ConnectionState, StatusSnapshot
+from .tray import TrayIcon
+
+
+class CatoTrayApplication(QObject):
+    #: A status call normally answers in about a second. Past this many seconds a
+    #: silent poll is treated as suspicious and the tray says so, instead of
+    #: keeping the last known state on screen while the client is wedged.
+    SLOW_POLL_SECONDS = 5
+
+    def __init__(self, app: QApplication, config: Config, config_path: Path | None = None) -> None:
+        super().__init__()
+        self.app = app
+        self.config = config
+        self.config_path = config_path or CONFIG_FILE
+        self.log = get_logger()
+
+        self.tray = TrayIcon(config)
+        self.notifier = Notifier(config, tray=self.tray)
+        self.monitor = Monitor(config, parent=self)
+
+        self._previous_state: ConnectionState | None = None
+        self._expected_disconnect = False
+        self._quitting = False
+        self._status_dialog: StatusDialog | None = None
+
+        # Watches the running command so a hung silent poll becomes visible.
+        self._poll_started_at: float | None = None
+        self._slow_poll_shown = False
+        self._poll_watch_timer = QTimer(self)
+        self._poll_watch_timer.setInterval(1000)
+        self._poll_watch_timer.timeout.connect(self._on_poll_watch_tick)
+
+        self._connect_signals()
+        self.tray.show()
+
+    # ------------------------------------------------------------------
+    def start(self) -> None:
+        self.log.info(
+            "%s starting (config=%s, log=%s, privilege helper=%s)",
+            APP_NAME,
+            self.config_path,
+            LOG_FILE,
+            self.monitor.client.privilege_helper_description(resolve=False),
+        )
+        if not QSystemTrayIcon.isSystemTrayAvailable():
+            self.log.warning("no system tray available on this desktop session")
+        self.monitor.start()
+
+    # ------------------------------------------------------------------
+    def _connect_signals(self) -> None:
+        self.tray.connectRequested.connect(self.on_connect)
+        self.tray.disconnectRequested.connect(self.on_disconnect)
+        self.tray.restartRequested.connect(self.on_restart)
+        self.tray.statusRequested.connect(self.on_show_status)
+        self.tray.settingsRequested.connect(self.on_settings)
+        self.tray.openLogRequested.connect(self.on_open_log)
+        self.tray.authLinkRequested.connect(self.on_copy_auth_link)
+        self.tray.toggleRequested.connect(self.on_toggle)
+        self.tray.quitRequested.connect(self.quit)
+
+        self.monitor.statusReady.connect(self.on_status)
+        self.monitor.actionFinished.connect(self.on_action_finished)
+        self.monitor.busyChanged.connect(self.tray.set_busy)
+        self.monitor.backendEvent.connect(self.on_backend_event)
+        self.monitor.commandStarted.connect(self.on_command_started)
+        self.monitor.commandFinished.connect(self.on_command_finished)
+
+        self.app.aboutToQuit.connect(self._shutdown)
+
+    # ------------------------------------------------------------------
+    # tray actions
+    # ------------------------------------------------------------------
+    def on_connect(self) -> None:
+        username = self.config.username
+        if not username:
+            username = ask_username(None, "") or ""
+            if not username:
+                self.log.info("connect cancelled: no username provided")
+                return
+            self.config.replace(username=username)
+            self._save_config()
+        self.log.info("connect requested for %s", username)
+        self._expected_disconnect = False
+        self.monitor.connect_vpn(username)
+
+    def on_disconnect(self) -> None:
+        self.log.info("disconnect requested")
+        self._expected_disconnect = True
+        self.monitor.disconnect_vpn()
+
+    def on_restart(self) -> None:
+        self.log.info("manual client restart requested")
+        self.monitor.restart_client()
+
+    def on_toggle(self) -> None:
+        if self.tray.snapshot.state.is_online:
+            self.on_disconnect()
+        else:
+            self.on_connect()
+
+    def on_show_status(self) -> None:
+        """Open the status window, or raise it if it is already open.
+
+        The window is non-modal so the tray keeps working, and it is refreshed by
+        every poll while visible (see :meth:`on_status`).
+        """
+        if self._status_dialog is None:
+            dialog = StatusDialog(self.tray.snapshot, self.config)
+            dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            dialog.refreshRequested.connect(lambda: self.monitor.refresh(user_initiated=True))
+            dialog.destroyed.connect(self._on_status_dialog_closed)
+            self._status_dialog = dialog
+            dialog.show()
+        else:
+            self._status_dialog.show()
+            self._status_dialog.raise_()
+            self._status_dialog.activateWindow()
+
+        self.monitor.refresh(user_initiated=True)
+
+    def _on_status_dialog_closed(self) -> None:
+        self._status_dialog = None
+
+    def on_settings(self) -> None:
+        dialog = SettingsDialog(
+            self.config,
+            self.monitor.client.privilege_helper_description(resolve=False),
+        )
+        if dialog.exec() != SettingsDialog.DialogCode.Accepted:
+            return
+        self.config.replace(**dialog.values())
+        self._save_config()
+
+        set_level(self.config.log_level)
+        icons.clear_cache()
+        self.monitor.client.invalidate_helper_cache()
+        self.tray.apply_config(self.config)
+        if self._status_dialog is not None:
+            self._status_dialog.apply_config(self.config)
+        self.log.info(
+            "settings updated (poll=%ss, timeout=%ss, helper=%s)",
+            self.config.poll_interval, self.config.command_timeout, self.config.privilege_helper,
+        )
+        self.monitor.refresh()
+
+    def on_open_log(self) -> None:
+        if not LOG_FILE.exists():
+            QMessageBox.information(None, APP_NAME, f"No log file yet at\n{LOG_FILE}")
+            return
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(LOG_FILE)))
+
+    def on_copy_auth_link(self) -> None:
+        url = self.tray.snapshot.auth_url
+        if not url:
+            return
+        QGuiApplication.clipboard().setText(url)
+        self.notifier.notify(
+            "session_expired",
+            f"{APP_NAME}: link copied",
+            "Paste the authentication link in your browser.",
+            URGENCY_LOW,
+            force=True,
+        )
+
+    def quit(self) -> None:
+        self._quitting = True
+        self.app.quit()
+
+    # ------------------------------------------------------------------
+    # worker feedback
+    # ------------------------------------------------------------------
+    def on_status(self, snapshot: StatusSnapshot) -> None:
+        self.tray.update_snapshot(snapshot)
+        if self._status_dialog is not None:
+            self._status_dialog.update_snapshot(snapshot)
+        self._handle_transition(snapshot)
+
+    def on_action_finished(self, kind: str, result, snapshot: StatusSnapshot) -> None:
+        if result is None:  # a user requested status refresh
+            return
+        if result.ok:
+            self.log.info("action %s completed in %.1fs", kind, result.duration)
+            return
+
+        detail = result.output.splitlines()[-1] if result.output else f"rc={result.rc}"
+        if result.timed_out:
+            detail = f"timed out after {result.duration:.0f}s"
+        self.log.error("action %s failed: %s", kind, detail)
+        self.notifier.notify(
+            "error",
+            f"{APP_NAME}: {kind} failed",
+            detail,
+            URGENCY_CRITICAL,
+        )
+
+    def on_command_started(self, kind: str, user_initiated: bool) -> None:
+        """Start watching a silent poll; user actions already show as busy."""
+        if kind != "status" or user_initiated:
+            return
+        self._poll_started_at = time.monotonic()
+        self._slow_poll_shown = False
+        self._poll_watch_timer.start()
+
+    def on_command_finished(self, kind: str) -> None:
+        self._poll_watch_timer.stop()
+        self._poll_started_at = None
+        if self._slow_poll_shown:
+            self._slow_poll_shown = False
+            self.tray.set_busy(False)
+
+    def _on_poll_watch_tick(self) -> None:
+        """Once a poll looks stuck, show it in the tray and count the seconds."""
+        if self._poll_started_at is None:
+            self._poll_watch_timer.stop()
+            return
+        elapsed = time.monotonic() - self._poll_started_at
+        if elapsed < self.SLOW_POLL_SECONDS:
+            return
+        if not self._slow_poll_shown:
+            self._slow_poll_shown = True
+            self.log.warning("status has not answered for %.0fs, client may be stuck", elapsed)
+        self.tray.set_busy(True, f"Client not answering ({elapsed:.0f}s)")
+
+    def on_backend_event(self, event: str, payload: dict) -> None:
+        if event == "service_restarted":
+            self.notifier.notify(
+                "service_restarted",
+                f"{APP_NAME}: client restarted",
+                f"The {payload.get('service', 'cato-client')} service was restarted automatically.",
+                URGENCY_NORMAL,
+            )
+        elif event == "service_restart_failed":
+            self.notifier.notify(
+                "error",
+                f"{APP_NAME}: restart failed",
+                (payload.get("output") or "Could not restart the cato-client service.").strip()[:300],
+                URGENCY_CRITICAL,
+            )
+        elif event == "recovery_exhausted":
+            self.notifier.notify(
+                "error",
+                f"{APP_NAME}: client not responding",
+                "Automatic recovery did not help. Check the log for details.",
+                URGENCY_CRITICAL,
+            )
+
+    # ------------------------------------------------------------------
+    def _handle_transition(self, snapshot: StatusSnapshot) -> None:
+        previous, current = self._previous_state, snapshot.state
+        self._previous_state = current
+        if previous == current:
+            return
+
+        if current is ConnectionState.CONNECTED:
+            body = f"User: {snapshot.user or self.config.username}"
+            if snapshot.pop_name:
+                body += f"\nPoP: {snapshot.pop_name}"
+            self.notifier.notify("connected", f"{APP_NAME}: connected", body, URGENCY_LOW)
+            self._expected_disconnect = False
+            return
+
+        if current is ConnectionState.SESSION_EXPIRED:
+            self.notifier.notify(
+                "session_expired",
+                f"{APP_NAME}: session expired",
+                "Re-authentication is required in the browser.",
+                URGENCY_CRITICAL,
+            )
+            self._maybe_open_auth_url(snapshot)
+            return
+
+        if current is ConnectionState.AUTH_REQUIRED:
+            self.notifier.notify(
+                "auth_required",
+                f"{APP_NAME}: authentication required",
+                snapshot.message or "The tunnel is up but not authenticated.",
+                URGENCY_NORMAL,
+            )
+            self._maybe_open_auth_url(snapshot)
+            return
+
+        if current in (ConnectionState.DAEMON_DOWN, ConnectionState.ERROR):
+            self.notifier.notify(
+                "error",
+                f"{APP_NAME}: {current.label.lower()}",
+                snapshot.message or "See the log for details.",
+                URGENCY_CRITICAL,
+            )
+            return
+
+        if current is ConnectionState.DISCONNECTED and previous is not None:
+            if self._expected_disconnect:
+                self.notifier.notify(
+                    "disconnected", f"{APP_NAME}: disconnected", "VPN connection closed.", URGENCY_LOW
+                )
+                self._expected_disconnect = False
+            elif previous.is_online or previous.needs_user_action:
+                self.notifier.notify(
+                    "connection_lost",
+                    f"{APP_NAME}: connection lost",
+                    "The VPN tunnel went down unexpectedly.",
+                    URGENCY_CRITICAL,
+                )
+
+    def _maybe_open_auth_url(self, snapshot: StatusSnapshot) -> None:
+        """Only when explicitly enabled: the client normally opens the browser."""
+        if not (self.config.open_auth_url and snapshot.auth_url):
+            return
+        self.log.info("opening authentication URL with xdg-open (open_auth_url=true)")
+        try:
+            subprocess.Popen(
+                ["xdg-open", snapshot.auth_url],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+        except OSError as exc:
+            self.log.warning("xdg-open failed: %s", exc)
+
+    # ------------------------------------------------------------------
+    def _save_config(self) -> None:
+        try:
+            self.config.save(self.config_path)
+            self.log.debug("configuration saved to %s", self.config_path)
+        except OSError as exc:
+            self.log.error("cannot save configuration: %s", exc)
+            QMessageBox.warning(None, APP_NAME, f"Could not save the configuration:\n{exc}")
+
+    def _shutdown(self) -> None:
+        self.log.info("shutting down")
+        self.tray.hide()
+        self.monitor.stop()
+
+
+def build_application(argv: list[str] | None = None) -> QApplication:
+    app = QApplication(argv if argv is not None else sys.argv)
+    app.setApplicationName(APP_NAME)
+    app.setApplicationDisplayName(APP_NAME)
+    app.setDesktopFileName(APP_ID)
+    app.setWindowIcon(icons.app_icon())
+    app.setQuitOnLastWindowClosed(False)  # closing a dialog must not kill the tray
+    return app
