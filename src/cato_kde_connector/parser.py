@@ -241,6 +241,12 @@ class StatusParser:
             snap.state = ConnectionState.DAEMON_DOWN
             snap.message = self.TEXT_PATTERNS[0][2]
 
+        # Some client versions expose the SSO URL without wording we already know.
+        # If status returns an auth link, Connect should use it instead of start.
+        if snap.auth_url and snap.state in (ConnectionState.UNKNOWN, ConnectionState.DISCONNECTED):
+            snap.state = ConnectionState.AUTH_REQUIRED
+            snap.message = snap.message or "Authentication required in the browser"
+
         if snap.state is ConnectionState.UNKNOWN and rc not in (None, 0):
             snap.state = ConnectionState.ERROR
             snap.message = snap.message or self._first_meaningful_line(clean) or f"Command failed (rc={rc})"

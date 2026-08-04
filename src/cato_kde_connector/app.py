@@ -91,6 +91,8 @@ class CatoTrayApplication(QObject):
     # tray actions
     # ------------------------------------------------------------------
     def on_connect(self) -> None:
+        if self._use_auth_link_if_available():
+            return
         username = self.config.username
         if not username:
             username = ask_username(None, "") or ""
@@ -168,6 +170,28 @@ class CatoTrayApplication(QObject):
             QMessageBox.information(None, APP_NAME, f"No log file yet at\n{LOG_FILE}")
             return
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(LOG_FILE)))
+
+    def _use_auth_link_if_available(self) -> bool:
+        """Use the status-provided SSO link instead of running ``cato-sdp start``."""
+        snapshot = self.tray.snapshot
+        if not (snapshot.auth_url and snapshot.state.needs_user_action):
+            return False
+
+        QGuiApplication.clipboard().setText(snapshot.auth_url)
+        opened = QDesktopServices.openUrl(QUrl(snapshot.auth_url))
+        body = (
+            "The authentication link was opened in your browser and copied to the clipboard."
+            if opened
+            else "The authentication link was copied to the clipboard."
+        )
+        self.notifier.notify(
+            "auth_required",
+            f"{APP_NAME}: authentication link ready",
+            body,
+            URGENCY_NORMAL,
+            force=True,
+        )
+        return True
 
     def on_copy_auth_link(self) -> None:
         url = self.tray.snapshot.auth_url
