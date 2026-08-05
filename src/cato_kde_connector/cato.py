@@ -78,6 +78,17 @@ class CatoClient:
         return self._snapshot(result)
 
     def connect(self, username: str) -> tuple[CommandResult, StatusSnapshot]:
+        preflight = self.status()
+        if preflight.auth_url and preflight.state.needs_user_action:
+            self.log.info("connect skipped: status returned an authentication link")
+            result = CommandResult(
+                label="auth-link",
+                argv=[self.config.cato_binary, "status"],
+                rc=0,
+                stdout=preflight.raw_output,
+            )
+            return result, preflight
+
         args = ["start"]
         if username:
             args += ["--user", username]

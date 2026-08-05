@@ -171,9 +171,9 @@ class CatoTrayApplication(QObject):
             return
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(LOG_FILE)))
 
-    def _use_auth_link_if_available(self) -> bool:
+    def _use_auth_link_if_available(self, snapshot: StatusSnapshot | None = None) -> bool:
         """Use the status-provided SSO link instead of running ``cato-sdp start``."""
-        snapshot = self.tray.snapshot
+        snapshot = snapshot or self.tray.snapshot
         if not (snapshot.auth_url and snapshot.state.needs_user_action):
             return False
 
@@ -221,6 +221,10 @@ class CatoTrayApplication(QObject):
 
     def on_action_finished(self, kind: str, result, snapshot: StatusSnapshot) -> None:
         if result is None:  # a user requested status refresh
+            return
+        if kind == "connect" and snapshot.auth_url and snapshot.state.needs_user_action:
+            self.log.info("connect redirected to authentication link from status")
+            self._use_auth_link_if_available(snapshot)
             return
         if result.ok:
             self.log.info("action %s completed in %.1fs", kind, result.duration)

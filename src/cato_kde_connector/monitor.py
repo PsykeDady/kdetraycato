@@ -141,7 +141,8 @@ class CatoWorker(QObject):
                 return
 
             # After an action, the freshest truth comes from a dedicated poll.
-            if job.kind in ("connect", "disconnect"):
+            # If connect only found an auth link, keep that snapshot so the GUI can use it.
+            if job.kind in ("connect", "disconnect") and result.label != "auth-link":
                 snap = self._client.status()
 
             self.statusReady.emit(snap)
