@@ -1,8 +1,8 @@
-"""State coloured tray icons, rendered from ``resources/icon-template.svg``.
+"""Tray icons.
 
-The template is recoloured per state and rasterised at the usual tray sizes so
-Plasma always picks a crisp pixmap. Results are cached; if the SVG is missing
-the icon is painted with QPainter instead, so the application still runs.
+The default colour theme uses the official Cato client PNGs when they are
+available. The mono theme still renders ``resources/icon-template.svg`` with a
+state badge, and both paths keep the existing painted fallback.
 """
 
 from __future__ import annotations
@@ -37,6 +37,18 @@ RESOURCES_DIR = _find_resources_dir()
 TEMPLATE_FILE = RESOURCES_DIR / "icon-template.svg"
 APP_ICON_FILE = RESOURCES_DIR / "icon.svg"
 
+#: Official Cato client icons, when available.
+STATE_IMAGE_FILES: dict[ConnectionState, str] = {
+    ConnectionState.CONNECTED: "cato-ok.png",
+    ConnectionState.CONNECTING: "cato-warning.png",
+    ConnectionState.AUTH_REQUIRED: "cato-warning.png",
+    ConnectionState.SESSION_EXPIRED: "cato-warning.png",
+    ConnectionState.DISCONNECTED: "cato-disconnected.png",
+    ConnectionState.DAEMON_DOWN: "cato-error.png",
+    ConnectionState.ERROR: "cato-error.png",
+    ConnectionState.UNKNOWN: "cato-disconnected-error.png",
+}
+
 #: Tray colour per state - green / yellow / red / black as requested.
 STATE_COLORS: dict[ConnectionState, str] = {
     ConnectionState.CONNECTED: "#27ae60",        # green
@@ -65,10 +77,14 @@ def tray_icon(state: ConnectionState, theme: str = "color") -> QIcon:
         return _cache[key]
 
     accent = STATE_COLORS.get(state, STATE_COLORS[ConnectionState.UNKNOWN])
-    if theme == "mono":
-        body, badge_opacity = MONO_BODY, "1"
-    else:
+    if theme != "mono":
+        icon = _official_icon(state)
+        if icon is not None:
+            _cache[key] = icon
+            return icon
         body, badge_opacity = accent, "0"
+    else:
+        body, badge_opacity = MONO_BODY, "1"
 
     icon = _render_svg(body, accent, badge_opacity)
     if icon is None:
@@ -77,6 +93,16 @@ def tray_icon(state: ConnectionState, theme: str = "color") -> QIcon:
     _cache[key] = icon
     return icon
 
+
+def _official_icon(state: ConnectionState) -> QIcon | None:
+    filename = STATE_IMAGE_FILES.get(state)
+    if not filename:
+        return None
+    path = RESOURCES_DIR / filename
+    if not path.exists():
+        return None
+    icon = QIcon(str(path))
+    return icon if not icon.isNull() else None
 
 def app_icon() -> QIcon:
     """Icon for dialogs and notifications."""

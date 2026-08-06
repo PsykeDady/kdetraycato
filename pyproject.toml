@@ -16,4 +16,4 @@ cato-kde-connector = "cato_kde_connector.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cato_kde_connector = ["resources/*.svg"]
+cato_kde_connector = ["resources/*.svg", "resources/*.png"]

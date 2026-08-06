@@ -14,8 +14,10 @@ autostart_dir="$config_home/autostart"
 autostart=0
 [[ "${1:-}" == "--autostart" ]] && autostart=1
 
-mkdir -p "$desktop_dir" "$icon_dir"
+mkdir -p "$desktop_dir" "$icon_dir" "$data_dir/$app_id/resources"
 install -m 0644 "$here/resources/icon.svg" "$icon_dir/$app_id.svg"
+install -m 0644 "$here/resources"/*.png "$data_dir/$app_id/resources/"
+install -m 0644 "$here/resources"/*.svg "$data_dir/$app_id/resources/"
 
 sed -e "s|__EXEC__|$here/run.sh|" \
     -e "s|__ICON__|$app_id|" \

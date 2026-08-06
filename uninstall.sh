@@ -13,6 +13,7 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}"
 desktop_file="$data_dir/applications/$app_id.desktop"
 icon_file="$data_dir/icons/hicolor/scalable/apps/$app_id.svg"
 autostart_file="$config_home/autostart/$app_id.desktop"
+resources_dir="$data_dir/$app_id/resources"
 config_dir="$config_home/$app_id"
 log_glob="$state_dir/$app_id.log"
 
@@ -63,6 +64,13 @@ for target in "$autostart_file" "$desktop_file" "$icon_file"; do
     removed=1
   fi
 done
+if [[ -d "$resources_dir" ]]; then
+  rm -rf -- "$resources_dir"
+  rmdir --ignore-fail-on-non-empty "$data_dir/$app_id" 2>/dev/null || true
+  echo "removed  $resources_dir"
+  removed=1
+fi
+
 (( removed )) || echo "nothing installed under $data_dir / $config_home/autostart"
 
 command -v update-desktop-database >/dev/null 2>&1 &&

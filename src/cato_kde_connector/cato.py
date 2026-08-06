@@ -79,15 +79,11 @@ class CatoClient:
 
     def connect(self, username: str) -> tuple[CommandResult, StatusSnapshot]:
         preflight = self.status()
-        if preflight.auth_url and preflight.state.needs_user_action:
-            self.log.info("connect skipped: status returned an authentication link")
-            result = CommandResult(
-                label="auth-link",
-                argv=[self.config.cato_binary, "status"],
-                rc=0,
-                stdout=preflight.raw_output,
-            )
-            return result, preflight
+        if preflight.state.needs_user_action:
+            if preflight.auth_url:
+                self.log.info("connect skipped: status returned an authentication link")
+                return self._auth_link_result(preflight)
+            return self._recover_missing_auth_link(preflight)
 
         args = ["start"]
         if username:
@@ -95,6 +91,57 @@ class CatoClient:
         args += list(self.config.extra_start_args)
         result = self._run_with_recovery(args, self.config.connect_timeout, label="start")
         return result, self._snapshot(result)
+
+    def _auth_link_result(self, snapshot: StatusSnapshot, recovered: bool = False) -> tuple[CommandResult, StatusSnapshot]:
+        result = CommandResult(
+            label="auth-link",
+            argv=[self.config.cato_binary, "status"],
+            rc=0,
+            stdout=snapshot.raw_output,
+            recovered=recovered,
+        )
+        snapshot.recovered = recovered
+        return result, snapshot
+
+    def _missing_auth_link_result(
+        self, snapshot: StatusSnapshot, message: str, recovered: bool = False
+    ) -> tuple[CommandResult, StatusSnapshot]:
+        result = CommandResult(
+            label="auth-missing-link",
+            argv=[self.config.cato_binary, "status"],
+            rc=1,
+            stdout=snapshot.raw_output,
+            stderr=message,
+            recovered=recovered,
+        )
+        snapshot.recovered = recovered
+        snapshot.message = snapshot.message or message
+        return result, snapshot
+
+    def _recover_missing_auth_link(self, snapshot: StatusSnapshot) -> tuple[CommandResult, StatusSnapshot]:
+        message = "authentication required, but status did not return a link"
+        self.log.warning("connect skipped: %s", message)
+        if not self.config.recovery_enabled or self.config.max_retries == 0:
+            return self._missing_auth_link_result(snapshot, message)
+
+        self._emit("recovery_started", {"label": "connect", "reason": "authentication link missing"})
+        restart = self.restart_service()
+        if not restart.ok:
+            return self._missing_auth_link_result(
+                snapshot,
+                f"authentication link missing and service restart failed: {restart.output or restart.rc}",
+                recovered=True,
+            )
+
+        if self.config.recovery_wait:
+            self.log.info("waiting %ss for the daemon to settle", self.config.recovery_wait)
+            time.sleep(self.config.recovery_wait)
+
+        refreshed = self.status()
+        if refreshed.auth_url and refreshed.state.needs_user_action:
+            self.log.info("authentication link found after service restart")
+            return self._auth_link_result(refreshed, recovered=True)
+        return self._missing_auth_link_result(refreshed, message, recovered=True)
 
     def disconnect(self) -> tuple[CommandResult, StatusSnapshot]:
         result = self._run_with_recovery(
