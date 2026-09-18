@@ -110,6 +110,7 @@ class StatusSnapshot:
     rc: int | None = None
     timed_out: bool = False
     recovered: bool = False         # a service restart happened for this result
+    aborted: bool = False           # cut short on purpose: not a real reading
     timestamp: float = field(default_factory=time.time)
 
     @property
@@ -130,6 +131,32 @@ class StatusSnapshot:
             lines.append(self.message)
         lines.append(f"Last check: {self.checked_at}")
         return "\n".join(lines)
+
+    def diagnostic_summary(self) -> str:
+        """One-line status summary for logs."""
+        parts = [
+            f"state={self.state.value}",
+            f"raw_state={self.raw_state or '-'}",
+            f"rc={self.rc}",
+            f"timed_out={self.timed_out}",
+            f"recovered={self.recovered}",
+            f"auth_url={'yes' if self.auth_url else 'no'}",
+        ]
+        if self.user:
+            parts.append(f"user={self.user}")
+        if self.account:
+            parts.append(f"account={self.account}")
+        if self.pop_name:
+            parts.append(f"pop={self.pop_name}")
+        if self.tunnel_ip:
+            parts.append(f"tunnel_ip={self.tunnel_ip}")
+        if self.duration:
+            parts.append(f"duration={self.duration}")
+        if self.rtt:
+            parts.append(f"rtt={self.rtt}")
+        if self.message:
+            parts.append(f"message={self.message!r}")
+        return " ".join(parts)
 
 
 # --------------------------------------------------------------------------
@@ -186,7 +213,7 @@ class StatusParser:
         (re.compile(r"session (has )?been expired|session (has )?expired|please re-?login"),
          ConnectionState.SESSION_EXPIRED,
          "SSO session expired, re-authentication needed"),
-        (re.compile(r"successfully connected"),
+        (re.compile(r"successfully connected|cato client is connected|client is connected"),
          ConnectionState.CONNECTED,
          ""),
         (re.compile(r"authentication is now in progress|open in your browser|please check"),
@@ -198,7 +225,8 @@ class StatusParser:
         (re.compile(r"unauth tunnel"),
          ConnectionState.AUTH_REQUIRED,
          "Unauthenticated tunnel established"),
-        (re.compile(r"not connected|no active (tunnel|connection)|tunnel is down"),
+        (re.compile(r"cato client is disconnected|client is disconnected|not connected"
+                    r"|no active (tunnel|connection)|tunnel is down"),
          ConnectionState.DISCONNECTED,
          ""),
         (re.compile(r"permission denied|must be run as root|access denied"),

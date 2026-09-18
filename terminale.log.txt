@@ -1,0 +1,873 @@
+░▒▓ ~/Codici/bash/kdetraycato  main ······························································ 11:55:29 ▓▒░
+❯ ./install.sh            
+
+░▒▓ ~/Codici/bash/kdetraycato  main !2 ··················································· INT ✘  12:10:44 ▓▒░
+❯ ./install.sh --autostart
+autostart enabled: /home/psykedady/.config/autostart/cato-kde-connector.desktop
+installed:
+  launcher : /home/psykedady/.local/share/applications/cato-kde-connector.desktop
+  icon     : /home/psykedady/.local/share/icons/hicolor/scalable/apps/cato-kde-connector.svg
+
+Start it now with: /home/psykedady/Codici/bash/kdetraycato/run.sh
+
+░▒▓ ~/Codici/bash/kdetraycato  main !2 ··························································· 12:11:08 ▓▒░
+❯ ./install.sh --autostart
+stopped the running tray application
+autostart enabled: /home/psykedady/.config/autostart/cato-kde-connector.desktop
+installed:
+  launcher : /home/psykedady/.local/share/applications/cato-kde-connector.desktop
+  icon     : /home/psykedady/.local/share/icons/hicolor/scalable/apps/cato-kde-connector.svg
+
+Start it now with: /home/psykedady/Codici/bash/kdetraycato/run.sh
+
+░▒▓ ~/Codici/bash/kdetraycato  main !3 ··························································· 12:14:51 ▓▒░
+❯  /home/psykedady/Codici/bash/kdetraycato/run.sh
+2026-08-13 12:14:59 INFO     [cato] Cato VPN starting (config=/home/psykedady/.config/cato-kde-connector/config.json, log=/home/psykedady/.local/state/cato-kde-connector.log, privilege helper=auto (resolved when a service restart is needed))
+2026-08-13 12:14:59 INFO     [cato] monitor thread started (poll every 10s)
+2026-08-13 12:15:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.10s
+2026-08-13 12:15:00 INFO     [cato] status none->unknown state=unknown raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 12:15:04 INFO     [cato] connect requested for davide.galati@prometeia.com
+2026-08-13 12:15:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.58s
+2026-08-13 12:15:18 INFO     [cato] cmd[start] attempt=1 argv=cato-sdp start --user davide.galati@prometeia.com rc=0 timed_out=False duration=13.50s
+2026-08-13 12:15:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.51s
+2026-08-13 12:15:19 INFO     [cato] status unknown->connected state=connected raw_state=STATE_AUTHENTICATED rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia pop=romecatod2a tunnel_ip=10.111.2.73 duration=00:00:00 rtt=33 ms
+2026-08-13 12:15:19 INFO     [cato] notify[connected] Cato VPN: connected - User: davide.galati@prometeia.com PoP: romecatod2a
+2026-08-13 12:15:19 INFO     [cato] action connect completed in 13.5s
+2026-08-13 12:15:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.98s
+2026-08-13 12:15:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:15:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:16:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:17:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:17:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:17:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:17:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:17:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:18:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:18:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.25s
+2026-08-13 12:18:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:18:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:18:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:18:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:19:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:20:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:20:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:20:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:20:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:20:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:21:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:22:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:22:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:22:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:22:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:22:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:23:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:24:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:24:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:24:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:24:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:24:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:25:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:25:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:25:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:25:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:25:38 INFO     [cato] status connected->unknown state=unknown raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 12:25:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:26:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 12:27:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:27:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:27:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:27:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:27:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:28:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:28:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:28:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:28:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:28:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=3.32s
+2026-08-13 12:29:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:29:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:29:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:29:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:29:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 12:29:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:30:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:30:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:30:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:30:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:30:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:31:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:31:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:31:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:31:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:31:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:32:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:32:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:32:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:32:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:32:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 12:32:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:33:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:33:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:33:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 12:33:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:33:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:34:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:34:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:34:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.26s
+2026-08-13 12:34:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:34:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:35:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:35:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:35:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:35:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:35:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 12:35:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:36:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:36:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:36:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:36:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:36:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:37:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 12:37:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:37:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:37:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:37:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.42s
+2026-08-13 12:37:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:38:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:38:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:38:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 12:38:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:38:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:39:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:39:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:39:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:39:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:39:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 12:40:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:40:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:40:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:40:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:40:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:40:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:41:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:41:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:41:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:41:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:41:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:42:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:42:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:42:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:42:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:42:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:43:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:44:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:44:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:44:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:44:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 12:44:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 12:45:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:45:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:45:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+^V^C^C^C^CTraceback (most recent call last):
+  File "/home/psykedady/Codici/bash/kdetraycato/src/cato_kde_connector/app.py", line 254, in on_command_started
+    def on_command_started(self, kind: str, user_initiated: bool) -> None:
+    
+KeyboardInterrupt
+2026-08-13 12:45:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:45:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:46:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:47:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:47:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:47:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:47:37 INFO     [cato] shutting down
+2026-08-13 12:47:37 INFO     [cato] monitor thread stopping
+^CTraceback (most recent call last):
+  File "/home/psykedady/Codici/bash/kdetraycato/src/cato_kde_connector/app.py", line 391, in _shutdown
+    self.monitor.stop()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/home/psykedady/Codici/bash/kdetraycato/src/cato_kde_connector/monitor.py", line 211, in stop
+    if not self._thread.wait(timeout_ms):
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyboardInterrupt
+QThread: Destroyed while thread 'cato-monitor' is still running
+[1]    138964 abort (core dumped)  /home/psykedady/Codici/bash/kdetraycato/run.sh
+
+░▒▓ ~/Codici/bash/kdetraycato  main !4 ?1 ····································· ABRT ✘  32m 47s  12:47:46 ▓▒░
+❯ ./install.sh --autostart                       
+autostart enabled: /home/psykedady/.config/autostart/cato-kde-connector.desktop
+installed:
+  launcher : /home/psykedady/.local/share/applications/cato-kde-connector.desktop
+  icon     : /home/psykedady/.local/share/icons/hicolor/scalable/apps/cato-kde-connector.svg
+
+Start it now with: /home/psykedady/Codici/bash/kdetraycato/run.sh
+
+░▒▓ ~/Codici/bash/kdetraycato  main !4 ?1 ························································ 12:47:50 ▓▒░
+❯  /home/psykedady/Codici/bash/kdetraycato/run.sh
+2026-08-13 12:48:07 INFO     [cato] Cato VPN starting (config=/home/psykedady/.config/cato-kde-connector/config.json, log=/home/psykedady/.local/state/cato-kde-connector.log, privilege helper=auto (resolved when a service restart is needed))
+2026-08-13 12:48:07 INFO     [cato] monitor thread started (poll every 10s)
+2026-08-13 12:48:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.86s
+2026-08-13 12:48:08 INFO     [cato] status none->disconnected state=disconnected raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 12:48:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:48:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:48:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:48:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:49:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 12:49:08 INFO     [cato] connect requested for davide.galati@prometeia.com
+2026-08-13 12:49:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.26s
+2026-08-13 12:49:25 INFO     [cato] cmd[start] attempt=1 argv=cato-sdp start --user davide.galati@prometeia.com rc=0 timed_out=False duration=16.18s
+2026-08-13 12:49:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.82s
+2026-08-13 12:49:25 INFO     [cato] status disconnected->connected state=connected raw_state=STATE_AUTHENTICATED rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia pop=romecatod2a tunnel_ip=10.111.6.6 duration=00:00:00 rtt=33 ms
+2026-08-13 12:49:25 INFO     [cato] notify[connected] Cato VPN: connected - User: davide.galati@prometeia.com PoP: romecatod2a
+2026-08-13 12:49:25 INFO     [cato] action connect completed in 16.2s
+2026-08-13 12:49:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:49:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:49:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:50:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:50:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:50:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:50:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:50:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:51:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:52:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:52:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:52:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:52:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:52:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:53:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:53:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:53:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:53:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:53:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:54:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:55:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:55:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:55:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:55:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:55:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:56:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:57:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:57:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:57:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:57:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:57:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:58:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:59:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:59:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:59:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:59:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 12:59:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 13:00:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 13:00:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:00:15 INFO     [cato] status connected->disconnected state=disconnected raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 13:00:15 INFO     [cato] notify[connection_lost] Cato VPN: connection lost - The VPN tunnel went down unexpectedly.
+2026-08-13 13:00:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:00:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:00:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:01:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:02:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:02:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:02:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:02:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:02:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:03:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:04:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:04:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:04:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:04:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:04:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:05:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:05:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:05:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:05:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:05:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:06:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:07:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:07:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:07:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:07:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:07:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:08:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:08:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:08:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:08:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:08:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:09:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:09:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:09:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:09:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:09:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:09:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:10:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:10:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:10:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:10:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:10:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:11:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:11:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:11:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:11:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:11:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:12:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:13:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:13:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:13:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:13:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:13:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:14:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:14:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:14:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:14:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:14:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:15:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:16:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:16:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:16:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:16:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:16:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:17:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:17:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:17:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:17:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:17:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:18:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:18:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:18:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:18:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:18:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:18:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:19:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:19:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:19:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:19:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:19:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:20:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:21:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:21:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.28s
+2026-08-13 13:21:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:21:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:21:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:22:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:22:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:22:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:22:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:22:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:23:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:23:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:23:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:23:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:23:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:23:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:24:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:24:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:24:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:24:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:24:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:25:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:25:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:25:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:25:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:25:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:26:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:27:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:27:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:27:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:27:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:27:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:28:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:28:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:28:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:28:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:28:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:29:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:29:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:29:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:29:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:29:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:29:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:30:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:30:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:30:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:30:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:30:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:31:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:31:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:31:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:31:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:31:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:32:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:33:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:33:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:33:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:33:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:33:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:34:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:34:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:34:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:34:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:34:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:35:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:36:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:36:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:36:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:36:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:36:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:37:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:37:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:37:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:37:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:37:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:37:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:38:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:38:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:38:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:38:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:38:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:39:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:39:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:39:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:39:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:39:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:40:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:40:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:40:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:40:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:40:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:40:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:41:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:41:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:41:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:41:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:41:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:42:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:42:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:42:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:42:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:42:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:43:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:44:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:44:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:44:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:44:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:44:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:45:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:45:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:45:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:45:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:45:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:46:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:47:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:47:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:47:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:47:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:47:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:48:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:48:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:48:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:48:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:48:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:49:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:49:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:49:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:49:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:49:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:49:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:50:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:50:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:50:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:50:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:50:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:51:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:51:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:51:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:51:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:51:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:52:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:53:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:53:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 13:53:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:53:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:53:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:54:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:54:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:54:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:54:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:54:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:55:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:55:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:55:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:55:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:55:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 13:55:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:56:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:56:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:56:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:56:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:56:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:57:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:58:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 13:58:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:58:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:58:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:58:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:59:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:59:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:59:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 13:59:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 13:59:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 14:00:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:00:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:00:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:00:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:00:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:00:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:01:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:01:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:01:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:01:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:01:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:02:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:02:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:02:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:02:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:02:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:03:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:03:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:03:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:03:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:03:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:03:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:04:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:04:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:04:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:04:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 14:04:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:05:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 14:05:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:05:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:05:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:05:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:06:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:07:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:07:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:07:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:07:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:07:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:08:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:08:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:08:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:08:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:08:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:09:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:09:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 14:09:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:09:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:09:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 14:09:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:10:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:10:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:10:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:10:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:10:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:11:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:11:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 14:11:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:11:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 14:11:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:12:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 14:13:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:13:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:13:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:13:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:13:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:14:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:14:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:14:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:14:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:14:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:15:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:15:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:15:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:15:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:15:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:15:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.20s
+2026-08-13 14:16:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:16:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.42s
+2026-08-13 14:16:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:16:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:16:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:17:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:17:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:17:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:17:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:17:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:17:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:18:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:18:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:18:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:18:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:18:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:19:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:19:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:19:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:19:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:19:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:20:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.23s
+2026-08-13 14:20:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:20:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:20:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:20:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:20:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:21:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:21:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:21:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:21:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:21:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:22:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:22:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:22:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:22:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:22:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:23:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:23:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 14:23:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:23:35 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:23:46 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+^C2026-08-13 14:23:54 INFO     [cato] received SIGINT, quitting
+2026-08-13 14:23:54 INFO     [cato] shutting down
+2026-08-13 14:23:54 INFO     [cato] monitor thread stopping
+2026-08-13 14:24:02 WARNING  [cato] monitor thread did not stop in time, terminating
+Qt has caught an exception thrown from an event handler. Throwing 
+exceptions from an event handler is not supported in Qt. 
+You must not let any exception whatsoever propagate through Qt code.
+
+░▒▓ ~/Codici/bash/kdetraycato  main !4 ?1 ··········································· 1h 35m 56s  14:24:03 ▓▒░
+❯  /home/psykedady/Codici/bash/kdetraycato/run.sh
+2026-08-13 14:24:05 INFO     [cato] Cato VPN starting (config=/home/psykedady/.config/cato-kde-connector/config.json, log=/home/psykedady/.local/state/cato-kde-connector.log, privilege helper=auto (resolved when a service restart is needed))
+2026-08-13 14:24:05 INFO     [cato] monitor thread started (poll every 10s)
+2026-08-13 14:24:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.67s
+2026-08-13 14:24:06 INFO     [cato] status none->disconnected state=disconnected raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+^C2026-08-13 14:24:08 INFO     [cato] received SIGINT, quitting
+2026-08-13 14:24:08 INFO     [cato] shutting down
+2026-08-13 14:24:08 INFO     [cato] monitor thread stopping
+2026-08-13 14:24:16 WARNING  [cato] monitor thread did not stop in time, terminating
+Qt has caught an exception thrown from an event handler. Throwing 
+exceptions from an event handler is not supported in Qt. 
+You must not let any exception whatsoever propagate through Qt code.
+
+░▒▓ ~/Codici/bash/kdetraycato  main !4 ?1 ·················································· 11s  14:24:16 ▓▒░
+❯ ./install.sh --autostart                       
+autostart enabled: /home/psykedady/.config/autostart/cato-kde-connector.desktop
+installed:
+  launcher : /home/psykedady/.local/share/applications/cato-kde-connector.desktop
+  icon     : /home/psykedady/.local/share/icons/hicolor/scalable/apps/cato-kde-connector.svg
+
+Start it now with: /home/psykedady/Codici/bash/kdetraycato/run.sh
+
+░▒▓ ~/Codici/bash/kdetraycato  main !4 ?1 ························································ 14:24:19 ▓▒░
+❯ ./run.sh
+2026-08-13 14:24:31 INFO     [cato] Cato VPN starting (config=/home/psykedady/.config/cato-kde-connector/config.json, log=/home/psykedady/.local/state/cato-kde-connector.log, privilege helper=auto (resolved when a service restart is needed))
+2026-08-13 14:24:31 INFO     [cato] monitor thread started (poll every 10s)
+2026-08-13 14:24:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.27s
+2026-08-13 14:24:31 INFO     [cato] status none->disconnected state=disconnected raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 14:24:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.22s
+2026-08-13 14:24:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.24s
+2026-08-13 14:25:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:25:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:25:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:25:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:25:42 INFO     [cato] connect requested for davide.galati@prometeia.com
+2026-08-13 14:25:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.64s
+2026-08-13 14:25:56 INFO     [cato] cmd[start] attempt=1 argv=cato-sdp start --user davide.galati@prometeia.com rc=0 timed_out=False duration=13.22s
+2026-08-13 14:25:57 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.78s
+2026-08-13 14:25:57 INFO     [cato] status disconnected->connected state=connected raw_state=STATE_AUTHENTICATED rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia pop=romecatod2a tunnel_ip=10.111.2.71 duration=00:00:01 rtt=33 ms
+2026-08-13 14:25:57 INFO     [cato] notify[connected] Cato VPN: connected - User: davide.galati@prometeia.com PoP: romecatod2a
+2026-08-13 14:25:57 INFO     [cato] action connect completed in 13.2s
+2026-08-13 14:26:08 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=0.99s
+2026-08-13 14:26:19 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:26:30 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:26:41 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:26:52 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.02s
+2026-08-13 14:27:03 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:27:14 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:27:25 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:27:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:27:47 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:27:58 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:28:09 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:28:20 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:28:31 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:28:42 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:28:53 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:04 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:15 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:26 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:37 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:48 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:29:59 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:30:10 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:30:21 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:30:32 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:30:43 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:30:54 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:31:05 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:31:16 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:31:27 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:31:38 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:31:49 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:00 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:11 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:22 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:33 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:44 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:32:55 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:33:06 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:33:17 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:33:28 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:33:39 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:33:50 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:01 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:12 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:23 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:34 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:45 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:34:56 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:35:07 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:35:18 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:35:29 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:35:40 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:35:51 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:36:02 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.00s
+2026-08-13 14:36:13 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+2026-08-13 14:36:13 INFO     [cato] status connected->disconnected state=disconnected raw_state=- rc=0 timed_out=False recovered=False auth_url=no user=davide.galati@prometeia.com account=prometeia
+2026-08-13 14:36:13 INFO     [cato] notify[connection_lost] Cato VPN: connection lost - The VPN tunnel went down unexpectedly.
+2026-08-13 14:36:24 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s
+^A2026-08-13 14:36:36 INFO     [cato] cmd[status] attempt=1 argv=cato-sdp status rc=0 timed_out=False duration=1.21s

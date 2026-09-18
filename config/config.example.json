@@ -13,6 +13,8 @@
   "recovery_enabled": true,
   "recovery_wait": 6,
   "max_retries": 1,
+  "auto_reconnect": true,
+  "auto_reconnect_delay": 3,
   "privilege_helper": "auto",
 
   "icon_theme": "color",

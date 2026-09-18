@@ -26,6 +26,10 @@ reimplemented, no credential is stored.
 * Background polling of `cato-sdp status` every *N* seconds (configurable).
 * KDE notifications on connect, disconnect, connection lost, session expired,
   automatic client restart and unrecoverable errors.
+* Automatic reconnection after an unexpected drop - but never when the session
+  expired, and never twice in a row (see below).
+* **Restart Client is always available**, including while a command is running:
+  it aborts what is in flight and restarts the service straight away.
 * **Every command has a timeout.** A stuck client is killed together with its
   whole process group, `cato-client` is restarted and the original command is
   retried automatically.
@@ -140,6 +144,8 @@ Everything can also be edited from the **Settings…** dialog.
 | `recovery_enabled` | `true` | master switch for automatic recovery |
 | `recovery_wait` | `6` | seconds to wait after a service restart |
 | `max_retries` | `1` | restart-and-retry cycles per command (`0` = no recovery) |
+| `auto_reconnect` | `true` | reconnect by itself after an unexpected tunnel drop |
+| `auto_reconnect_delay` | `3` | seconds to wait before that reconnect |
 | `privilege_helper` | `auto` | see the table above |
 | `icon_theme` | `color` | `color` (whole icon coloured) or `mono` (grey icon + colour badge) |
 | `left_click_action` | `status` | single left click: `status`, `toggle`, `menu` or `none` |
@@ -217,6 +223,35 @@ service restart. The service restart itself is given at least 150 s regardless o
 `command_timeout`: a wedged daemon ignores SIGTERM too, so systemd waits for its
 own stop timeout before using SIGKILL, and the polkit dialog may be waiting for a
 password.
+
+**Manual restart preempts everything.** *Restart Client* is never greyed out,
+whatever the state and even while another command is in flight — that is exactly
+when it is needed, because a wedged client holds the worker for the whole
+timeout. Asking for it kills the running command's process group, drops anything
+else still queued, and restarts the service right away; the killed command's
+result is discarded rather than reported as a failure. The one command that is
+never cut short is the service restart itself.
+
+### Automatic reconnection
+
+After an **unexpected** drop (a reading of *Connected* followed by
+*Disconnected*) the tray waits `auto_reconnect_delay` seconds and connects
+again by itself. A disconnect you asked for never triggers it.
+
+It deliberately stays out of the way whenever a human is needed:
+
+* **never after a session expiry**, and never when the tunnel is merely
+  unauthenticated — `cato-sdp start` would open the browser for SSO, and at
+  three in the morning it just hangs there until the timeout, after which the
+  recovery logic restarts the service for nothing;
+* **never when the disconnected reading already carries an SSO link**, which is
+  the same situation seen without an intermediate *Session expired* poll;
+* **never twice in a row**: one failed automatic attempt is enough, a loop is
+  how you come back to a client that has been retrying all night.
+
+In all of those cases it stops and waits for you to click **Connect**. That
+manual connect re-arms it, and so does any successfully established tunnel.
+Set `auto_reconnect` to `false` to disable the whole thing.
 
 **The failure this exists for**: after about a day of uptime the Cato session
 expires. Usually `status` still answers and hands out a login link. Occasionally

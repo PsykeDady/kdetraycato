@@ -73,6 +73,8 @@ class Config:
     recovery_enabled: bool = True
     recovery_wait: int = 6
     max_retries: int = 1
+    auto_reconnect: bool = True
+    auto_reconnect_delay: int = 3
     privilege_helper: str = "auto"  # auto | pkexec | sudo | none
 
     # --- UI -----------------------------------------------------------
@@ -173,6 +175,7 @@ class Config:
         clamp("disconnect_timeout", 3, 600)
         clamp("recovery_wait", 0, 120)
         clamp("max_retries", 0, 5)
+        clamp("auto_reconnect_delay", 0, 300)
         clamp("log_max_bytes", 4096, 100_000_000)
         clamp("log_backup_count", 0, 20)
 

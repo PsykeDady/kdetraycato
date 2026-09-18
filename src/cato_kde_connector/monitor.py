@@ -14,6 +14,7 @@ picked up immediately instead of waiting for the next poll tick.
 from __future__ import annotations
 
 import queue
+import threading
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -50,6 +51,10 @@ class CatoWorker(QObject):
         self.log = get_logger()
         self._queue: queue.Queue[Job] = queue.Queue()
         self._stop = False
+        # Set between the moment a restart is asked for and the moment it runs:
+        # everything queued in between is dropped, so the restart is served
+        # first whatever else the user had already clicked.
+        self._restart_requested = threading.Event()
         self._client = CatoClient(config, on_event=self._forward_event)
 
     # ------------------------------------------------------------------
@@ -68,7 +73,15 @@ class CatoWorker(QObject):
         self.submit(Job("disconnect", user_initiated=True))
 
     def request_restart(self) -> None:
+        """Preempting: the restart is the way out of a client that hangs.
+
+        Available in every state, so it has to work in the one state where it
+        matters - a command already in flight, holding the worker for its whole
+        timeout. That command is killed and its result discarded.
+        """
+        self._restart_requested.set()
         self.submit(Job("restart", user_initiated=True))
+        self._client.abort_current("client restart requested")
 
     def request_quit(self) -> None:
         self._stop = True
@@ -105,6 +118,12 @@ class CatoWorker(QObject):
 
     # ------------------------------------------------------------------
     def _handle(self, job: Job) -> None:
+        if self._restart_requested.is_set() and job.kind != "restart":
+            # A restart was asked for while this job was still queued: running
+            # it now would only delay the restart the user is waiting for.
+            self.log.info("dropping queued %s job: a client restart was requested", job.kind)
+            return
+
         label = {
             "status": "Checking status",
             "connect": "Connecting",
@@ -121,6 +140,10 @@ class CatoWorker(QObject):
         try:
             if job.kind == "status":
                 snap = self._client.status()
+                if snap.aborted:
+                    # Killed on purpose: reporting it would flash a bogus state
+                    # in the tray. The job that aborted it refreshes right after.
+                    return
                 self.statusReady.emit(snap)
                 if job.user_initiated:
                     self.actionFinished.emit("status", None, snap)
@@ -140,16 +163,26 @@ class CatoWorker(QObject):
                 self.log.warning("unknown job kind: %s", job.kind)
                 return
 
+            if result.aborted:
+                self.log.info("%s was aborted, its result is discarded", job.kind)
+                return
+
             # After an action, the freshest truth comes from a dedicated poll.
             # If connect only found an auth link, keep that snapshot so the GUI can use it.
             if job.kind in ("connect", "disconnect") and result.label != "auth-link":
                 snap = self._client.status()
+
+            if snap.aborted:
+                self.log.info("status after %s was aborted, waiting for the next poll", job.kind)
+                return
 
             self.statusReady.emit(snap)
             self.actionFinished.emit(job.kind, result, snap)
         except Exception:
             self.log.exception("worker failed while handling %s", job.kind)
         finally:
+            if job.kind == "restart":
+                self._restart_requested.clear()
             if busy:
                 self.busyChanged.emit(False, "")
             self.commandFinished.emit(job.kind)

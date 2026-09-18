@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import os
+import signal
 import sys
 from pathlib import Path
 
@@ -65,9 +66,29 @@ def main(argv: list[str] | None = None) -> int:
     from .app import CatoTrayApplication, build_application
 
     app = build_application([sys.argv[0]] + argv)
+    _install_signal_handlers(app, log)
     tray_app = CatoTrayApplication(app, config, config_path=args.config)
     tray_app.start()
     return app.exec()
+
+
+def _install_signal_handlers(app, log) -> None:
+    """Make Ctrl-C/SIGTERM close the Qt tray app cleanly."""
+    from PySide6.QtCore import QTimer
+
+    def request_quit(signum, _frame) -> None:
+        name = signal.Signals(signum).name
+        log.info("received %s, quitting", name)
+        QTimer.singleShot(0, app.quit)
+
+    signal.signal(signal.SIGINT, request_quit)
+    signal.signal(signal.SIGTERM, request_quit)
+
+    # Let Python run signal handlers while Qt owns the event loop.
+    timer = QTimer(app)
+    timer.setInterval(250)
+    timer.timeout.connect(lambda: None)
+    timer.start()
 
 
 def _run_cli(config: Config, log, selftest: bool) -> int:

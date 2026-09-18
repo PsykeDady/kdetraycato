@@ -12,7 +12,38 @@ icon_dir="$data_dir/icons/hicolor/scalable/apps"
 autostart_dir="$config_home/autostart"
 
 autostart=0
-[[ "${1:-}" == "--autostart" ]] && autostart=1
+case "${1:-}" in
+  "") ;;
+  --autostart) autostart=1 ;;
+  -h|--help)
+    cat <<EOF
+usage: ${0##*/} [--autostart]
+
+  (no option)   install or update the launcher and resources
+  --autostart   also start the tray automatically at login
+
+If a tray instance is already running, it is stopped before files are updated.
+EOF
+    exit 0 ;;
+  *)
+    echo "${0##*/}: unknown option '$1' (try --help)" >&2
+    exit 2 ;;
+esac
+
+# Stop a running checkout instance before replacing files it may use.
+# The pattern is anchored so this script's own command line cannot match it.
+if pgrep -f -- '^python3 -m cato_kde_connector' >/dev/null 2>&1; then
+  pkill -f -- '^python3 -m cato_kde_connector' || true
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    pgrep -f -- '^python3 -m cato_kde_connector' >/dev/null 2>&1 || break
+    sleep 0.5
+  done
+  if pgrep -f -- '^python3 -m cato_kde_connector' >/dev/null 2>&1; then
+    echo "warning: the tray application is still running, kill it manually" >&2
+  else
+    echo "stopped the running tray application"
+  fi
+fi
 
 mkdir -p "$desktop_dir" "$icon_dir" "$data_dir/$app_id/resources"
 install -m 0644 "$here/resources/icon.svg" "$icon_dir/$app_id.svg"

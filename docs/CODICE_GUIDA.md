@@ -67,13 +67,42 @@ comportamento, cerca prima il file giusto e poi segui il flusso descritto qui.
 
 ## Quando premi Restart Client
 
+La voce di menu non viene mai disabilitata: serve proprio quando il client e'
+bloccato e tutto il resto e' grigio. Per questo il job scavalca la coda.
+
 1. Il tray emette `restartRequested`.
-2. `monitor.py` mette in coda un job `restart`.
-3. `cato.py` sceglie l'helper privilegiato:
+2. `monitor.py` mette in coda un job `restart`, alza `_restart_requested` e
+   chiama `CatoClient.abort_current()`.
+3. `abort_current()` uccide il process group del comando in corso. Il suo
+   risultato viene marcato `aborted` e scartato: non e' un errore del client,
+   quindi non genera notifiche e non fa partire la recovery.
+4. I job rimasti in coda (un connect o un disconnect gia' cliccati) vengono
+   scartati: farli partire ritarderebbe solo il restart.
+5. `cato.py` sceglie l'helper privilegiato:
    `sudo -n`, `pkexec`, nessuno se sei root, oppure la modalita' `auto`.
-4. Esegue `systemctl restart cato-client`.
-5. Aspetta `recovery_wait` secondi.
-6. Esegue `status` per aggiornare la GUI.
+6. Esegue `systemctl restart cato-client`. Questo comando non e' interrompibile:
+   fermare `systemd` a meta' lascerebbe l'unit in uno stato ignoto.
+7. Aspetta `recovery_wait` secondi.
+8. Esegue `status` per aggiornare la GUI e azzera `_restart_requested`.
+
+## Quando il tunnel cade da solo
+
+Dopo una lettura `CONNECTED` seguita da `DISCONNECTED`, `app.py` programma un
+reconnect automatico (`_schedule_auto_reconnect`) dopo `auto_reconnect_delay`
+secondi.
+
+Il punto delicato e' *quando non farlo*: `cato-sdp start` apre il browser per
+l'SSO, e se nessuno e' davanti al PC resta appeso fino al timeout, dopodiche' la
+recovery riavvia il servizio senza motivo. `_block_auto_reconnect()` spegne
+quindi il meccanismo fino al successivo connect manuale quando:
+
+- lo stato passa per `SESSION_EXPIRED` o `AUTH_REQUIRED`;
+- lo snapshot di `DISCONNECTED` porta gia' un `auth_url` (stessa situazione,
+  vista senza il polling intermedio);
+- un tentativo automatico e' appena fallito (mai due di fila).
+
+`_unblock_auto_reconnect()` lo riaccende su `on_connect()` e quando il tunnel
+torna `CONNECTED`. L'interruttore generale e' la chiave `auto_reconnect`.
 
 ## Come funziona la recovery
 

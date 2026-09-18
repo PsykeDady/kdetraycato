@@ -205,9 +205,17 @@ class SettingsDialog(QDialog):
         self.helper_combo = QComboBox()
         self.helper_combo.addItems(["auto", "pkexec", "sudo", "none"])
         self.helper_combo.setCurrentText(config.privilege_helper)
+        self.reconnect_check = QCheckBox("Reconnect after an unexpected drop")
+        self.reconnect_check.setChecked(config.auto_reconnect)
+        self.reconnect_check.setToolTip(
+            "Never applies when the session expired: that needs you to log in again"
+        )
+        self.reconnect_delay_spin = self._spin(0, 300, config.auto_reconnect_delay)
         recovery_form.addRow(self.recovery_check)
         recovery_form.addRow("Wait after restart:", self.recovery_wait_spin)
         recovery_form.addRow("Retries per command:", self.retries_spin)
+        recovery_form.addRow(self.reconnect_check)
+        recovery_form.addRow("Wait before reconnecting:", self.reconnect_delay_spin)
         recovery_form.addRow("Privilege helper:", self.helper_combo)
         helper_hint = QLabel(f"Currently using: {helper_description}")
         helper_hint.setWordWrap(True)
@@ -275,6 +283,8 @@ class SettingsDialog(QDialog):
             "recovery_enabled": self.recovery_check.isChecked(),
             "recovery_wait": self.recovery_wait_spin.value(),
             "max_retries": self.retries_spin.value(),
+            "auto_reconnect": self.reconnect_check.isChecked(),
+            "auto_reconnect_delay": self.reconnect_delay_spin.value(),
             "privilege_helper": self.helper_combo.currentText(),
             "icon_theme": self.theme_combo.currentText(),
             "left_click_action": self.click_combo.currentText(),

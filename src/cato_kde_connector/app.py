@@ -42,6 +42,8 @@ class CatoTrayApplication(QObject):
         self._expected_disconnect = False
         self._quitting = False
         self._status_dialog: StatusDialog | None = None
+        self._auto_reconnect_in_progress = False
+        self._auto_reconnect_blocked = False
 
         # Watches the running command so a hung silent poll becomes visible.
         self._poll_started_at: float | None = None
@@ -49,6 +51,15 @@ class CatoTrayApplication(QObject):
         self._poll_watch_timer = QTimer(self)
         self._poll_watch_timer.setInterval(1000)
         self._poll_watch_timer.timeout.connect(self._on_poll_watch_tick)
+
+        # Riconnette solo dopo una caduta non richiesta dall'utente e mai
+        # quando serve una nuova autenticazione: `cato-sdp start` aprirebbe il
+        # browser per l'SSO, e di notte resterebbe appeso fino al timeout. Il
+        # timer evita di lanciare `start` nello stesso istante in cui il client
+        # Cato sta ancora chiudendo il tunnel.
+        self._auto_reconnect_timer = QTimer(self)
+        self._auto_reconnect_timer.setSingleShot(True)
+        self._auto_reconnect_timer.timeout.connect(self._run_auto_reconnect)
 
         self._connect_signals()
         self.tray.show()
@@ -103,15 +114,22 @@ class CatoTrayApplication(QObject):
             self._save_config()
         self.log.info("connect requested for %s", username)
         self._expected_disconnect = False
+        # Il connect manuale e' l'utente davanti al PC: da qui in poi una caduta
+        # imprevista puo' di nuovo essere recuperata da sola.
+        self._unblock_auto_reconnect("manual connect")
         self.monitor.connect_vpn(username)
 
     def on_disconnect(self) -> None:
         self.log.info("disconnect requested")
         self._expected_disconnect = True
+        self._cancel_pending_auto_reconnect()
         self.monitor.disconnect_vpn()
 
     def on_restart(self) -> None:
         self.log.info("manual client restart requested")
+        # Sempre disponibile, anche a comando in corso: il worker interrompe
+        # quello che sta girando e passa subito al restart.
+        self._cancel_pending_auto_reconnect()
         self.monitor.restart_client()
 
     def on_toggle(self) -> None:
@@ -214,16 +232,32 @@ class CatoTrayApplication(QObject):
     # worker feedback
     # ------------------------------------------------------------------
     def on_status(self, snapshot: StatusSnapshot) -> None:
+        self._log_status_snapshot(snapshot)
         self.tray.update_snapshot(snapshot)
         if self._status_dialog is not None:
             self._status_dialog.update_snapshot(snapshot)
         self._handle_transition(snapshot)
 
+    def _log_status_snapshot(self, snapshot: StatusSnapshot) -> None:
+        previous = self._previous_state
+        changed = previous is not snapshot.state
+        should_log = changed or snapshot.state.needs_user_action or snapshot.state.is_problem
+        if not should_log:
+            return
+        transition = f"{previous.value if previous else 'none'}->{snapshot.state.value}"
+        self.log.info("status %s %s", transition, snapshot.diagnostic_summary())
+
     def on_action_finished(self, kind: str, result, snapshot: StatusSnapshot) -> None:
         if result is None:  # a user requested status refresh
             return
+        # Vale solo per questo `connect`: `on_command_finished` azzera il flag
+        # subito dopo, qualunque sia l'esito.
+        was_auto_reconnect = kind == "connect" and self._auto_reconnect_in_progress
+
         if kind == "connect" and snapshot.auth_url and snapshot.state.needs_user_action:
             self.log.info("connect redirected to authentication link from status")
+            if was_auto_reconnect:
+                self._block_auto_reconnect("authentication link returned by status")
             self._use_auth_link_if_available(snapshot)
             return
         if result.ok:
@@ -234,6 +268,11 @@ class CatoTrayApplication(QObject):
         if result.timed_out:
             detail = f"timed out after {result.duration:.0f}s"
         self.log.error("action %s failed: %s", kind, detail)
+        # Un reconnect automatico fallito non viene ritentato: se il primo
+        # tentativo non basta serve l'utente, e riprovare a ciclo e' esattamente
+        # il modo di restare appesi tutta la notte.
+        if was_auto_reconnect:
+            self._block_auto_reconnect(f"automatic reconnect failed ({detail})")
         self.notifier.notify(
             "error",
             f"{APP_NAME}: {kind} failed",
@@ -250,6 +289,10 @@ class CatoTrayApplication(QObject):
         self._poll_watch_timer.start()
 
     def on_command_finished(self, kind: str) -> None:
+        if kind == "connect":
+            # Emesso per ogni connect, anche quando l'esito non arriva (comando
+            # interrotto da un restart): il flag non puo' restare acceso.
+            self._auto_reconnect_in_progress = False
         self._poll_watch_timer.stop()
         self._poll_started_at = None
         if self._slow_poll_shown:
@@ -305,9 +348,12 @@ class CatoTrayApplication(QObject):
                 body += f"\nPoP: {snapshot.pop_name}"
             self.notifier.notify("connected", f"{APP_NAME}: connected", body, URGENCY_LOW)
             self._expected_disconnect = False
+            # Tunnel autenticato: le credenziali sono di nuovo valide.
+            self._unblock_auto_reconnect("tunnel is up again")
             return
 
         if current is ConnectionState.SESSION_EXPIRED:
+            self._block_auto_reconnect("the SSO session expired")
             self.notifier.notify(
                 "session_expired",
                 f"{APP_NAME}: session expired",
@@ -318,6 +364,7 @@ class CatoTrayApplication(QObject):
             return
 
         if current is ConnectionState.AUTH_REQUIRED:
+            self._block_auto_reconnect("authentication is required")
             self.notifier.notify(
                 "auth_required",
                 f"{APP_NAME}: authentication required",
@@ -349,6 +396,83 @@ class CatoTrayApplication(QObject):
                     "The VPN tunnel went down unexpectedly.",
                     URGENCY_CRITICAL,
                 )
+                self._schedule_auto_reconnect(previous, snapshot)
+
+    def _cancel_pending_auto_reconnect(self) -> None:
+        """Annulla un reconnect programmato, senza cambiare il blocco."""
+        self._auto_reconnect_timer.stop()
+        self._auto_reconnect_in_progress = False
+
+    def _block_auto_reconnect(self, reason: str) -> None:
+        """Nessun reconnect automatico finche' l'utente non chiede un connect.
+
+        Serve per tutto cio' che richiede una persona davanti allo schermo:
+        sessione SSO scaduta, tunnel non autenticato, tentativo automatico gia'
+        fallito. In quei casi `cato-sdp start` aprirebbe il browser e resterebbe
+        appeso fino al timeout, per poi far riavviare il servizio dal recovery.
+        """
+        self._auto_reconnect_timer.stop()
+        if not self._auto_reconnect_blocked:
+            self.log.info("auto reconnect disabled until the next manual connect: %s", reason)
+        self._auto_reconnect_blocked = True
+
+    def _unblock_auto_reconnect(self, reason: str) -> None:
+        if self._auto_reconnect_blocked:
+            self.log.info("auto reconnect enabled again: %s", reason)
+        self._auto_reconnect_blocked = False
+        self._cancel_pending_auto_reconnect()
+
+    def _schedule_auto_reconnect(self, previous: ConnectionState, snapshot: StatusSnapshot) -> None:
+        """Programma un reconnect automatico dopo una caduta del tunnel."""
+        if self._quitting or self._expected_disconnect:
+            return
+        if not self.config.auto_reconnect:
+            self.log.info("auto reconnect skipped: disabled by config")
+            return
+        if not previous.is_online:
+            return
+        if self._auto_reconnect_blocked:
+            self.log.info("auto reconnect skipped: waiting for a manual connect")
+            return
+        if snapshot.auth_url:
+            # Il client ha gia' un link SSO da far aprire: e' una scadenza di
+            # sessione, non una caduta di rete.
+            self._block_auto_reconnect("status returned an authentication link")
+            return
+        if self._auto_reconnect_in_progress or self._auto_reconnect_timer.isActive():
+            self.log.info("auto reconnect skipped: already pending")
+            return
+        if not self.config.username:
+            self.log.warning("auto reconnect skipped: username is not configured")
+            return
+
+        delay_ms = self.config.auto_reconnect_delay * 1000
+        self._auto_reconnect_in_progress = True
+        self.log.info(
+            "auto reconnect scheduled in %ss after unexpected disconnect",
+            self.config.auto_reconnect_delay,
+        )
+        self._auto_reconnect_timer.start(delay_ms)
+
+    def _run_auto_reconnect(self) -> None:
+        """Esegue il reconnect; `connect()` fara' prima il preflight con status."""
+        if self._quitting:
+            self._auto_reconnect_in_progress = False
+            return
+        if self._auto_reconnect_blocked:
+            self.log.info("auto reconnect cancelled: waiting for a manual connect")
+            self._auto_reconnect_in_progress = False
+            return
+        if self.tray.snapshot.state is not ConnectionState.DISCONNECTED:
+            self.log.info(
+                "auto reconnect cancelled: current state is %s",
+                self.tray.snapshot.state.value,
+            )
+            self._auto_reconnect_in_progress = False
+            return
+
+        self.log.info("auto reconnect requested for %s", self.config.username)
+        self.monitor.connect_vpn(self.config.username)
 
     def _maybe_open_auth_url(self, snapshot: StatusSnapshot) -> None:
         """Only when explicitly enabled: the client normally opens the browser."""
@@ -377,6 +501,8 @@ class CatoTrayApplication(QObject):
 
     def _shutdown(self) -> None:
         self.log.info("shutting down")
+        self._quitting = True
+        self._auto_reconnect_timer.stop()
         self.tray.hide()
         self.monitor.stop()
 

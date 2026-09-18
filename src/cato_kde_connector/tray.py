@@ -62,7 +62,9 @@ class TrayIcon(QSystemTrayIcon):
         menu.addAction(self.disconnect_action)
 
         self.restart_action = QAction("Restart Client", menu)
-        self.restart_action.setToolTip("systemctl restart cato-client")
+        self.restart_action.setToolTip(
+            "systemctl restart cato-client (aborts the running command)"
+        )
         self.restart_action.triggered.connect(self.restartRequested)
         menu.addAction(self.restart_action)
 
@@ -124,7 +126,11 @@ class TrayIcon(QSystemTrayIcon):
         online = snap.state.is_online
         self.connect_action.setEnabled(not busy and not online)
         self.disconnect_action.setEnabled(not busy and snap.state is not ConnectionState.DISCONNECTED)
-        self.restart_action.setEnabled(not busy)
+        # Never disabled, in any state: restarting the service is the only way
+        # out of a wedged client, and that is exactly when a command is in
+        # flight and everything else is greyed out. The worker aborts whatever
+        # is running and serves the restart first.
+        self.restart_action.setEnabled(True)
         self.status_action.setEnabled(not busy)
 
         self.auth_action.setVisible(bool(snap.auth_url) and snap.state.needs_user_action)

@@ -18,6 +18,7 @@ import os
 import shutil
 import signal
 import subprocess
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Callable
@@ -40,6 +41,7 @@ class CommandResult:
     timed_out: bool = False
     attempts: int = 1
     recovered: bool = False
+    aborted: bool = False          # killed on purpose, not a client failure
 
     @property
     def ok(self) -> bool:
@@ -67,6 +69,12 @@ class CatoClient:
         self._on_event = on_event
         self._parser = default_parser
         self._resolved_helper: list[str] | None = None
+        # Guards the handle on the command currently running, so the GUI thread
+        # can cut it short (see :meth:`abort_current`).
+        self._proc_lock = threading.Lock()
+        self._current_proc: subprocess.Popen | None = None
+        self._current_label = ""
+        self._current_aborted = False
 
     # ------------------------------------------------------------------
     # public API
@@ -79,6 +87,13 @@ class CatoClient:
 
     def connect(self, username: str) -> tuple[CommandResult, StatusSnapshot]:
         preflight = self.status()
+        if preflight.aborted:
+            # Aborted before we even know where we stand: starting the tunnel
+            # now would race whatever asked for the abort.
+            result = CommandResult(
+                label="start", argv=[self.config.cato_binary, "start"], rc=None, aborted=True
+            )
+            return result, preflight
         if preflight.state.needs_user_action:
             if preflight.auth_url:
                 self.log.info("connect skipped: status returned an authentication link")
@@ -205,6 +220,31 @@ class CatoClient:
         """Call after the user changes ``privilege_helper`` in the settings."""
         self._resolved_helper = None
 
+    def abort_current(self, reason: str = "aborted") -> bool:
+        """Kill the command running right now, from any thread.
+
+        Called when the user asks for a service restart while something else is
+        still in flight: a wedged ``cato-sdp`` would otherwise hold the worker
+        for the whole timeout before the restart could even start. The result of
+        the killed command is flagged :attr:`CommandResult.aborted` so the
+        caller reports nothing and the recovery logic stays out of the way.
+        """
+        with self._proc_lock:
+            proc = self._current_proc
+            if proc is None or proc.poll() is not None:
+                return False
+            if self._current_label == "restart-service":
+                # See :meth:`restart_service`: interrupting systemd halfway
+                # leaves the unit in an unknown state for no gain.
+                self.log.info("abort ignored (%s): a service restart is in progress", reason)
+                return False
+            self._current_aborted = True
+            argv = " ".join(proc.args) if isinstance(proc.args, list) else str(proc.args)
+            self.log.warning("aborting running command (%s): %s", reason, argv)
+        # Outside the lock: killing waits for the process group to die.
+        self._kill_process_group(proc)
+        return True
+
     # ------------------------------------------------------------------
     # command execution
     # ------------------------------------------------------------------
@@ -242,19 +282,35 @@ class CatoClient:
             log_command_result(self.log, result, attempt)
             return result
 
+        with self._proc_lock:
+            self._current_proc = proc
+            self._current_label = label
+            self._current_aborted = False
+
         try:
-            result.stdout, result.stderr = proc.communicate(timeout=timeout)
-            result.rc = proc.returncode
-        except subprocess.TimeoutExpired:
-            result.timed_out = True
-            self._kill_process_group(proc)
             try:
-                extra_out, extra_err = proc.communicate(timeout=5)
-                result.stdout += extra_out or ""
-                result.stderr += extra_err or ""
-            except subprocess.TimeoutExpired:  # pragma: no cover - kill -9 already sent
-                pass
-            result.rc = proc.returncode
+                result.stdout, result.stderr = proc.communicate(timeout=timeout)
+                result.rc = proc.returncode
+            except subprocess.TimeoutExpired:
+                result.timed_out = True
+                self._kill_process_group(proc)
+                try:
+                    extra_out, extra_err = proc.communicate(timeout=5)
+                    result.stdout += extra_out or ""
+                    result.stderr += extra_err or ""
+                except subprocess.TimeoutExpired:  # pragma: no cover - kill -9 already sent
+                    pass
+                result.rc = proc.returncode
+        finally:
+            with self._proc_lock:
+                result.aborted = self._current_aborted
+                self._current_proc = None
+                self._current_label = ""
+                self._current_aborted = False
+
+        if result.aborted:
+            # We killed it ourselves: it neither timed out nor failed.
+            result.timed_out = False
 
         result.duration = time.monotonic() - started
         log_command_result(self.log, result, attempt)
@@ -324,6 +380,8 @@ class CatoClient:
             self._emit("retry", {"label": label, "attempt": attempt})
 
     def _needs_recovery(self, result: CommandResult) -> bool:
+        if result.aborted:  # we killed it; a restart is already on its way
+            return False
         if result.timed_out:
             return True
         if result.ok:
@@ -337,6 +395,7 @@ class CatoClient:
     def _snapshot(self, result: CommandResult) -> StatusSnapshot:
         snap = self._parser.parse(result.output, rc=result.rc, timed_out=result.timed_out)
         snap.recovered = result.recovered
+        snap.aborted = result.aborted
         if not snap.user and self.config.username:
             snap.user = self.config.username
         return snap
