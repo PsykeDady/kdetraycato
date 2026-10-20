@@ -73,7 +73,9 @@ class Config:
     recovery_enabled: bool = True
     recovery_wait: int = 6
     max_retries: int = 1
-    auto_reconnect: bool = True
+    # Off by default: the tunnel also drops when nobody is at the PC, and a
+    # reconnect then just leaves an SSO page waiting in the browser.
+    auto_reconnect: bool = False
     auto_reconnect_delay: int = 3
     privilege_helper: str = "auto"  # auto | pkexec | sudo | none
 

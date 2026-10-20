@@ -170,6 +170,8 @@ class CatoTrayApplication(QObject):
             return
         self.config.replace(**dialog.values())
         self._save_config()
+        if not self.config.auto_reconnect:
+            self._cancel_pending_auto_reconnect()
 
         set_level(self.config.log_level)
         icons.clear_cache()
@@ -457,6 +459,10 @@ class CatoTrayApplication(QObject):
     def _run_auto_reconnect(self) -> None:
         """Esegue il reconnect; `connect()` fara' prima il preflight con status."""
         if self._quitting:
+            self._auto_reconnect_in_progress = False
+            return
+        if not self.config.auto_reconnect:
+            self.log.info("auto reconnect cancelled: disabled by config")
             self._auto_reconnect_in_progress = False
             return
         if self._auto_reconnect_blocked:

@@ -144,7 +144,7 @@ Everything can also be edited from the **Settings…** dialog.
 | `recovery_enabled` | `true` | master switch for automatic recovery |
 | `recovery_wait` | `6` | seconds to wait after a service restart |
 | `max_retries` | `1` | restart-and-retry cycles per command (`0` = no recovery) |
-| `auto_reconnect` | `true` | reconnect by itself after an unexpected tunnel drop |
+| `auto_reconnect` | `false` | reconnect by itself after an unexpected tunnel drop |
 | `auto_reconnect_delay` | `3` | seconds to wait before that reconnect |
 | `privilege_helper` | `auto` | see the table above |
 | `icon_theme` | `color` | `color` (whole icon coloured) or `mono` (grey icon + colour badge) |
@@ -234,7 +234,12 @@ never cut short is the service restart itself.
 
 ### Automatic reconnection
 
-After an **unexpected** drop (a reading of *Connected* followed by
+**Off by default** — enable it from **Settings… → Automatic recovery →
+Reconnect after an unexpected drop** (`auto_reconnect`). The tunnel also drops
+while nobody is at the PC, and reconnecting then only leaves an SSO page
+waiting in the browser.
+
+When enabled, after an **unexpected** drop (a reading of *Connected* followed by
 *Disconnected*) the tray waits `auto_reconnect_delay` seconds and connects
 again by itself. A disconnect you asked for never triggers it.
 
@@ -251,7 +256,6 @@ It deliberately stays out of the way whenever a human is needed:
 
 In all of those cases it stops and waits for you to click **Connect**. That
 manual connect re-arms it, and so does any successfully established tunnel.
-Set `auto_reconnect` to `false` to disable the whole thing.
 
 **The failure this exists for**: after about a day of uptime the Cato session
 expires. Usually `status` still answers and hands out a login link. Occasionally

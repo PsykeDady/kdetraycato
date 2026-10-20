@@ -102,7 +102,9 @@ quindi il meccanismo fino al successivo connect manuale quando:
 - un tentativo automatico e' appena fallito (mai due di fila).
 
 `_unblock_auto_reconnect()` lo riaccende su `on_connect()` e quando il tunnel
-torna `CONNECTED`. L'interruttore generale e' la chiave `auto_reconnect`.
+torna `CONNECTED`. L'interruttore generale e' la chiave `auto_reconnect`
+(spunta "Reconnect after an unexpected drop" nelle impostazioni), **disattivata
+di default**: se la togli, anche un reconnect gia' programmato viene annullato.
 
 ## Come funziona la recovery
 
