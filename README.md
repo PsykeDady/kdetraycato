@@ -55,14 +55,22 @@ reimplemented, no credential is stored.
 ./run.sh --selftest     # check environment (binary, helper, notifications)
 ```
 
-Install the launcher and icon into `~/.local/share` (no root needed):
+Install the application into `~/.local/share/cato-kde-connector` (no root
+needed):
 
 ```bash
-./install.sh                # menu entry only
+./install.sh                # application + menu entry
 ./install.sh --autostart    # also start automatically at login
 ```
 
-To remove it again (stops the tray, removes launcher, icon and autostart entry):
+The code and the icons are **copied** there, with their own launcher
+(`~/.local/share/cato-kde-connector/cato-kde-connector`); the menu and autostart
+entries point at that copy. The checkout can then be edited, moved or deleted
+without affecting the running tray. To deploy changes, run `./install.sh`
+again: it stops the running tray, replaces the copy and starts it again.
+
+To remove it again (stops the tray, removes the installed copy, launcher, icon
+and autostart entry):
 
 ```bash
 ./uninstall.sh              # keeps your configuration and log
@@ -85,6 +93,21 @@ the parsed authentication link is available from **Status…** (with a *Copy lin
 button) and from the **Copy authentication link** menu entry. If your desktop
 never opens the browser automatically, enable *"Open the authentication link
 myself"* in the settings.
+
+The daemon prints the SSO link only once, and `status` shows it for a few
+seconds. If nobody opens it, the daemon keeps waiting for that browser login
+for hours: `status` reports an unauthenticated tunnel without a link and
+`cato-sdp start` only answers "Authentication is already in progress". In that
+state **Connect** escalates:
+
+1. link shown by `status` → open it;
+2. no link → `cato-sdp stop` + `cato-sdp start` (no root, a few seconds) and
+   open the fresh link;
+3. still no link, or `stop` hangs → `systemctl restart cato-client`, then
+   `start` again.
+
+The last link seen stays available as *"Copy last authentication link (may be
+expired)"* in the menu.
 
 ## Root privileges for `systemctl restart cato-client`
 

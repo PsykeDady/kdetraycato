@@ -98,14 +98,62 @@ class CatoClient:
             if preflight.auth_url:
                 self.log.info("connect skipped: status returned an authentication link")
                 return self._auth_link_result(preflight)
-            return self._recover_missing_auth_link(preflight)
+            return self._stop_start_for_auth_link(preflight, username)
 
+        result = self._run_with_recovery(
+            self._start_args(username), self.config.connect_timeout, label="start"
+        )
+        return result, self._snapshot(result)
+
+    def _start_args(self, username: str) -> list[str]:
         args = ["start"]
         if username:
             args += ["--user", username]
-        args += list(self.config.extra_start_args)
-        result = self._run_with_recovery(args, self.config.connect_timeout, label="start")
-        return result, self._snapshot(result)
+        return args + list(self.config.extra_start_args)
+
+    def _stop_start_for_auth_link(
+        self, snapshot: StatusSnapshot, username: str
+    ) -> tuple[CommandResult, StatusSnapshot]:
+        """STOP-START: get a fresh SSO link without touching systemd.
+
+        The daemon hands out the SSO link once (``requestExternalBrowser``) and
+        ``status`` shows it only for a few seconds. If nobody opens it, the
+        daemon stays in ``CONNECTED_UNAUTH_IN_BROWSER`` for hours: ``status``
+        reports an unauthenticated tunnel with no link and every ``start``
+        answers "Authentication is already in progress". ``stop`` gets it out of
+        that state and the following ``start`` prints a new link - no root, a
+        few seconds instead of a service restart. When that is not enough
+        (timeout, still no link) fall back to RESET-START.
+        """
+        self.log.warning("authentication required but status has no link -> stop + start")
+        self._emit("stop_start_started", {"reason": "authentication link missing"})
+
+        # Plain _run: a timeout here must fall through to the service restart
+        # below, not trigger a second one inside _run_with_recovery.
+        stop = self._run(["stop"], self.config.disconnect_timeout, label="stop")
+        if stop.aborted:
+            return stop, self._snapshot(stop)
+        if stop.timed_out:
+            # A daemon that cannot even stop would just make start time out too.
+            self.log.warning("stop timed out -> skipping start, restarting the service")
+            return self._recover_missing_auth_link(snapshot, username)
+
+        start = self._run(self._start_args(username), self.config.connect_timeout, label="start")
+        refreshed = self._snapshot(start)
+        if start.aborted:
+            return start, refreshed
+        if refreshed.auth_url and refreshed.state.needs_user_action:
+            self.log.info("authentication link obtained with stop + start")
+            return self._auth_link_result(refreshed)
+        if refreshed.state.is_online:
+            self.log.info("tunnel up after stop + start")
+            return start, refreshed
+
+        self.log.warning(
+            "stop + start did not return a link (state=%s, stop rc=%s, start rc=%s%s)",
+            refreshed.state.value, stop.rc, start.rc, ", timed out" if start.timed_out else "",
+        )
+        return self._recover_missing_auth_link(refreshed, username)
 
     def _auth_link_result(self, snapshot: StatusSnapshot, recovered: bool = False) -> tuple[CommandResult, StatusSnapshot]:
         result = CommandResult(
@@ -133,7 +181,10 @@ class CatoClient:
         snapshot.message = snapshot.message or message
         return result, snapshot
 
-    def _recover_missing_auth_link(self, snapshot: StatusSnapshot) -> tuple[CommandResult, StatusSnapshot]:
+    def _recover_missing_auth_link(
+        self, snapshot: StatusSnapshot, username: str
+    ) -> tuple[CommandResult, StatusSnapshot]:
+        """RESET-START: restart the service, then look for a link again."""
         message = "authentication required, but status did not return a link"
         self.log.warning("connect skipped: %s", message)
         if not self.config.recovery_enabled or self.config.max_retries == 0:
@@ -156,6 +207,22 @@ class CatoClient:
         if refreshed.auth_url and refreshed.state.needs_user_action:
             self.log.info("authentication link found after service restart")
             return self._auth_link_result(refreshed, recovered=True)
+
+        if refreshed.state in (ConnectionState.DISCONNECTED, ConnectionState.UNKNOWN):
+            # The restart dropped the tunnel: nothing will hand out a link
+            # until somebody asks for a new connection.
+            self.log.info("service restarted and tunnel down -> start")
+            start = self._run(self._start_args(username), self.config.connect_timeout, label="start")
+            start.recovered = True
+            refreshed = self._snapshot(start)
+            if start.aborted:
+                return start, refreshed
+            if refreshed.auth_url and refreshed.state.needs_user_action:
+                self.log.info("authentication link obtained with start after service restart")
+                return self._auth_link_result(refreshed, recovered=True)
+            if refreshed.state.is_online or start.ok:
+                return start, refreshed
+
         return self._missing_auth_link_result(refreshed, message, recovered=True)
 
     def disconnect(self) -> tuple[CommandResult, StatusSnapshot]:

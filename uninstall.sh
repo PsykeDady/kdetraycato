@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Reverses install.sh: stops the tray, removes the desktop entry, the icon and
-# the autostart entry. Personal data (configuration and log) is kept unless
+# Reverses install.sh: stops the tray, removes the installed application, the
+# desktop entry, the icon and the autostart entry. Personal data (configuration and log) is kept unless
 # --purge is given, and the checkout itself is never touched.
 set -euo pipefail
 
@@ -13,7 +13,7 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}"
 desktop_file="$data_dir/applications/$app_id.desktop"
 icon_file="$data_dir/icons/hicolor/scalable/apps/$app_id.svg"
 autostart_file="$config_home/autostart/$app_id.desktop"
-resources_dir="$data_dir/$app_id/resources"
+app_dir="$data_dir/$app_id"
 config_dir="$config_home/$app_id"
 log_glob="$state_dir/$app_id.log"
 
@@ -27,7 +27,7 @@ for arg in "$@"; do
       cat <<EOF
 usage: ${0##*/} [--purge] [--yes]
 
-  (no option)  remove the launcher, the icon and the autostart entry
+  (no option)  remove the installed application, launcher, icon and autostart entry
   --purge      also remove the configuration and the log files
   --yes        do not ask for confirmation when purging
 
@@ -64,10 +64,11 @@ for target in "$autostart_file" "$desktop_file" "$icon_file"; do
     removed=1
   fi
 done
-if [[ -d "$resources_dir" ]]; then
-  rm -rf -- "$resources_dir"
-  rmdir --ignore-fail-on-non-empty "$data_dir/$app_id" 2>/dev/null || true
-  echo "removed  $resources_dir"
+# Code, resources and launcher installed by install.sh. Configuration and log
+# live elsewhere (~/.config, ~/.local/state) and are handled by --purge.
+if [[ -n "$app_id" && -d "$app_dir" ]]; then
+  rm -rf -- "$app_dir"
+  echo "removed  $app_dir"
   removed=1
 fi
 

@@ -55,6 +55,29 @@ comportamento, cerca prima il file giusto e poi segui il flusso descritto qui.
 9. Dopo il connect, il worker fa un nuovo `status` per conoscere lo stato reale.
 10. `app.py` riceve lo snapshot, aggiorna tray/finestra e valuta le notifiche.
 
+### Connect con tunnel non autenticato (UNAUTH)
+
+Prima dello `start`, `connect()` fa uno `status` di controllo. Se serve
+un'autenticazione, segue questa scala:
+
+1. **LINK-START**: lo `status` contiene il link SSO → lo si apre, niente `start`.
+2. **STOP-START** (`_stop_start_for_auth_link`): nessun link → `cato-sdp stop` e
+   poi `start --user`. Se l'output dello `start` ha il link, lo si apre. Non
+   serve root e ci vogliono pochi secondi.
+3. **RESET-START** (`_recover_missing_auth_link`): lo `stop` va in timeout, oppure
+   lo `start` non dà il link → `systemctl restart`, poi `status` e, se il tunnel
+   è giù, un nuovo `start`.
+
+Perché serve STOP-START: il daemon emette il link una volta sola
+(`requestExternalBrowser` nel suo log) e lo `status` lo mostra solo per una
+decina di secondi. Se nessuno lo apre (per esempio di notte), il daemon resta
+in `CONNECTED_UNAUTH_IN_BROWSER` per ore: lo `status` dice solo
+`STATE_CONNECTED_UNAUTH` e ogni `start` risponde "Authentication is already in
+progress", ma nel browser non c'è niente. Lo `stop` lo sblocca.
+
+L'ultimo link visto viene comunque conservato (`_remember_auth_url`) e offerto
+nel menu come "Copy last authentication link (may be expired)".
+
 ## Quando premi Disconnect
 
 1. Il tray emette `disconnectRequested`.

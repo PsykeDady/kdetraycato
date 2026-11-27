@@ -214,7 +214,7 @@ class CatoTrayApplication(QObject):
         return True
 
     def on_copy_auth_link(self) -> None:
-        url = self.tray.snapshot.auth_url
+        url = self.tray.snapshot.auth_url or self.tray.saved_auth_url
         if not url:
             return
         QGuiApplication.clipboard().setText(url)
@@ -235,10 +235,26 @@ class CatoTrayApplication(QObject):
     # ------------------------------------------------------------------
     def on_status(self, snapshot: StatusSnapshot) -> None:
         self._log_status_snapshot(snapshot)
+        self._remember_auth_url(snapshot)
         self.tray.update_snapshot(snapshot)
         if self._status_dialog is not None:
             self._status_dialog.update_snapshot(snapshot)
         self._handle_transition(snapshot)
+
+    def _remember_auth_url(self, snapshot: StatusSnapshot) -> None:
+        """Tiene l'ultimo link SSO: il daemon lo mostra in status per pochi secondi.
+
+        Va buttato quando il tunnel e' su o giu': un nuovo `start` genera un
+        link diverso e quello vecchio non serve piu'.
+        """
+        if snapshot.auth_url:
+            url = snapshot.auth_url
+        elif snapshot.state.is_online or snapshot.state is ConnectionState.DISCONNECTED:
+            url = ""
+        else:
+            return
+        if url != self.tray.saved_auth_url:
+            self.tray.set_saved_auth_url(url)
 
     def _log_status_snapshot(self, snapshot: StatusSnapshot) -> None:
         previous = self._previous_state
@@ -315,7 +331,15 @@ class CatoTrayApplication(QObject):
         self.tray.set_busy(True, f"Client not answering ({elapsed:.0f}s)")
 
     def on_backend_event(self, event: str, payload: dict) -> None:
-        if event == "service_restarted":
+        if event == "stop_start_started":
+            self.notifier.notify(
+                "auth_required",
+                f"{APP_NAME}: refreshing authentication",
+                "No authentication link available: stopping and restarting the connection "
+                "to get a new one.",
+                URGENCY_LOW,
+            )
+        elif event == "service_restarted":
             self.notifier.notify(
                 "service_restarted",
                 f"{APP_NAME}: client restarted",

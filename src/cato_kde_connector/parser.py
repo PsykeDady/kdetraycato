@@ -216,6 +216,11 @@ class StatusParser:
         (re.compile(r"successfully connected|cato client is connected|client is connected"),
          ConnectionState.CONNECTED,
          ""),
+        # The daemon is waiting for a browser login whose link nobody opened
+        # (CONNECTED_UNAUTH_IN_BROWSER); start will not print a new link.
+        (re.compile(r"authentication is already in progress"),
+         ConnectionState.AUTH_REQUIRED,
+         "Authentication pending in a browser that never opened"),
         (re.compile(r"authentication is now in progress|open in your browser|please check"),
          ConnectionState.AUTH_REQUIRED,
          "Authentication in progress in the browser"),

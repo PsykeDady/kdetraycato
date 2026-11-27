@@ -33,6 +33,9 @@ class TrayIcon(QSystemTrayIcon):
         self.config = config
         self._snapshot = StatusSnapshot()
         self._busy_label = ""
+        # Last SSO link seen, kept after status stops showing it (see
+        # :meth:`set_saved_auth_url`).
+        self._saved_auth_url = ""
 
         # Distinguishes a single click from the first half of a double click.
         self._click_timer = QTimer(self)
@@ -104,6 +107,19 @@ class TrayIcon(QSystemTrayIcon):
         self._busy_label = label if busy else ""
         self._refresh_view()
 
+    def set_saved_auth_url(self, url: str) -> None:
+        """Offer the last SSO link seen, even after status stopped showing it.
+
+        The daemon prints the link only for a few seconds; once gone it may
+        still work, or may have expired - the menu entry says so.
+        """
+        self._saved_auth_url = url
+        self._refresh_view()
+
+    @property
+    def saved_auth_url(self) -> str:
+        return self._saved_auth_url
+
     def apply_config(self, config: Config) -> None:
         self.config = config
         self._refresh_view()
@@ -133,7 +149,13 @@ class TrayIcon(QSystemTrayIcon):
         self.restart_action.setEnabled(True)
         self.status_action.setEnabled(not busy)
 
-        self.auth_action.setVisible(bool(snap.auth_url) and snap.state.needs_user_action)
+        has_link = bool(snap.auth_url or self._saved_auth_url)
+        self.auth_action.setVisible(has_link and snap.state.needs_user_action)
+        self.auth_action.setText(
+            "Copy authentication link"
+            if snap.auth_url
+            else "Copy last authentication link (may be expired)"
+        )
 
     def _tooltip(self) -> str:
         tooltip = self._snapshot.tooltip(fallback_user=self.config.username)
